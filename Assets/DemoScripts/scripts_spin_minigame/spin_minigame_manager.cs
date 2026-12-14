@@ -213,18 +213,6 @@ public class spin_minigame_manager : MonoBehaviour
         }
     }
 
-    public void HandleReviveWithAd()
-    {
-        // To be implemented.
-
-        ref_audio_source.PlayOneShot(sfx_revive, 1f);
-
-        // Just revive for free for now.
-        ref_loseview_popup.SetActive(false);
-        ref_spin_manager.EnableSpinButton();
-        ref_spin_manager.EnableLeaveButton();
-
-    }
 
     public void HandleGiveUp()
     {

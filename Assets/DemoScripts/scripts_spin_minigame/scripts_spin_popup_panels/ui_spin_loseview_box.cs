@@ -11,7 +11,6 @@ public class ui_spin_loseview_box : MonoBehaviour
 
     [SerializeField] private Button ref_button_loseview_giveup;
     [SerializeField] private Button ref_button_loseview_revive_gold;
-    [SerializeField] private Button ref_button_loseview_revive_ad;
 
     [SerializeField] private TMP_Text ref_text_loseview_revive_cost_text;
 
@@ -27,9 +26,6 @@ public class ui_spin_loseview_box : MonoBehaviour
 
         if (ref_button_loseview_revive_gold == null)
             ref_button_loseview_revive_gold = GameObject.Find("UI_loseview_button_revive_gold").GetComponent<Button>();
-
-        if (ref_button_loseview_revive_ad == null)
-            ref_button_loseview_revive_ad = GameObject.Find("UI_loseview_button_revive_ad").GetComponent<Button>();
 
         if (ref_text_loseview_revive_cost_text == null)
             ref_text_loseview_revive_cost_text = GameObject.Find("UI_loseview_button_revive_gold_value").GetComponent<TMP_Text>();
@@ -47,7 +43,6 @@ public class ui_spin_loseview_box : MonoBehaviour
     {
         ref_button_loseview_giveup.onClick.AddListener(OnGiveUpClicked);
         ref_button_loseview_revive_gold.onClick.AddListener(OnReviveGoldClicked);
-        ref_button_loseview_revive_ad.onClick.AddListener(OnReviveAdClicked);
         ref_text_loseview_revive_cost_text.text = ref_spin_minigame_manager
                                                     .CalculateReviveCost().ToString();
 
@@ -115,9 +110,5 @@ public class ui_spin_loseview_box : MonoBehaviour
         ref_spin_minigame_manager.HandleReviveWithGold();
     }
 
-    private void OnReviveAdClicked()
-    {
-        ref_spin_minigame_manager.HandleReviveWithAd();
-    }
 
 }

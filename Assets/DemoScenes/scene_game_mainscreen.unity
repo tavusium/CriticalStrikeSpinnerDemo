@@ -1819,10 +1819,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 840040236}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 382.5, y: -65}
+  m_SizeDelta: {x: 100, y: 110}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &412389940
 MonoBehaviour:
@@ -1894,10 +1894,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 840040236}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 250, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 17.5, y: -65}
+  m_SizeDelta: {x: 250, y: 110}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &418863619
 MonoBehaviour:
@@ -4493,7 +4493,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &840040236
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4510,10 +4510,10 @@ RectTransform:
   - {fileID: 412389939}
   m_Father: {fileID: 1180390033}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 400, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1350, y: -130}
+  m_SizeDelta: {x: 400, y: 130}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &840040237
 MonoBehaviour:
@@ -4554,7 +4554,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 840040238}
   m_OnClick:
     m_PersistentCalls:
@@ -5223,7 +5223,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 71129948}
   m_HandleRect: {fileID: 71129947}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -7237,7 +7237,6 @@ MonoBehaviour:
   ref_spin_minigame_manager: {fileID: 607264644}
   ref_button_loseview_giveup: {fileID: 1003168144}
   ref_button_loseview_revive_gold: {fileID: 1371214534}
-  ref_button_loseview_revive_ad: {fileID: 840040237}
   ref_text_loseview_revive_cost_text: {fileID: 1324039245}
   ref_loseview_text_box: {fileID: 2115179067}
   ref_loseview_card: {fileID: 1202078589}
