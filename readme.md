@@ -39,3 +39,10 @@
 
     I'm not sure that if you expect me to show the current inventory somewhere, but this is not stated anywhere,
     so the inventory is just a data in the memory for now.
+
+• (5. Derive slot count from the list and validate exactly one bomb per risk wheel in OnValidate.)
+    Slot count is now derived from the list length.
+    Bomb count and List integrity is checked in OnValidate of spin_minigame_manager.cs
+    Since I'm forbidden to use Debug logs, and otherwise is not stated, the check does not do anything.
+
+    

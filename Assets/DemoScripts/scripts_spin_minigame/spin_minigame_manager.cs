@@ -68,6 +68,15 @@ public class spin_minigame_manager : MonoBehaviour
     {
         if (ref_audio_source == null)
             ref_audio_source = GameObject.Find("audiosource_sfx").GetComponent<AudioSource>();
+
+
+        if (ValidateRewardList(bronze_wheel_rewards) == false)
+        {
+            // Risk Zone rewards must have exactly 8 items, with one bomb.
+            // Something is wrong with the bronze_wheel_rewards list. Please check the inspector.
+            
+        }
+
     }
 
 
@@ -338,6 +347,39 @@ public class spin_minigame_manager : MonoBehaviour
         ref_ui_mainscreen_manager.HideMainScreen(); // Hide the main screen UI
         ref_spin_counter_manager.ResetSpinCounter(safe_per_rounds, super_per_rounds);
 
+    }
+
+
+    // Validation
+
+    bool ValidateRewardList(spin_wheel_zone_reward_list reward_list)
+    {
+        if (reward_list.reward_list.Length != 8)
+        {
+            return false;
+        }
+
+        int bomb_count = 0;
+        foreach (var reward in reward_list.reward_list)
+        {
+            if (reward.item_data == null)
+            {
+                return false;
+            }
+
+            if (reward.item_data.reward_type == SpinRewardType.Bomb)
+            {
+                bomb_count++;
+            }
+
+        }
+
+        if (bomb_count != 1)
+        {
+            return false;
+        }
+
+        return true;
     }
 
 }

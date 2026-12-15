@@ -10,9 +10,6 @@ public class spin_wheel_barrel : MonoBehaviour
 
     private List<TMP_Text> slot_amount_texts = new List<TMP_Text>();
 
-    //private int num_slots = 8; // Assuming there are 8 slots on the wheel
-
-
 
     private void Awake()
     {
@@ -42,11 +39,11 @@ public class spin_wheel_barrel : MonoBehaviour
 
     public void ReconstructBarrel(spin_wheel_zone_reward_list reward_list)
     {
-        for (int i = 0; i < 8; i++) // Assuming there are 8 slots on the barrel
+        for (int i = 0; i < reward_list.reward_list.Length; i++)
         {
             RewardEntry reward = reward_list.reward_list[i];
             slot_images[i].sprite = reward.item_data.item_icon;
-            slot_amount_texts[i].text = reward.item_data.item_id == "bomb" ? "" : "x" + reward.amount.ToString();
+            slot_amount_texts[i].text = reward.item_data.reward_type == SpinRewardType.Bomb ? "" : "x" + reward.amount.ToString();
         }
 
     }
