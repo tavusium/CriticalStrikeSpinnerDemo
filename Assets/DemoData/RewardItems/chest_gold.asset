@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: chest_gold
   display_name: Gold Chest
   item_icon: {fileID: 5026856798604128115, guid: a7cfbba306991564f944183e64bc6c08, type: 3}
+  reward_type: 7

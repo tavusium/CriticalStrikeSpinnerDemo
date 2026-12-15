@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: rifle_points
   display_name: Rifle Points
   item_icon: {fileID: -1524486633823856337, guid: 5bd1c22bd65ee9c488fa8b84b4ba1d24, type: 3}
+  reward_type: 26

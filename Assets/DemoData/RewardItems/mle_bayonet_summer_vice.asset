@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: mle_bayonet_summer_vice
   display_name: Summer Bayonet
   item_icon: {fileID: -8530197202772083711, guid: 02f715e3ab8032847a7792ef4def52d0, type: 3}
+  reward_type: 18

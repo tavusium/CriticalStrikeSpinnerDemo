@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: knife_points
   display_name: Knife Points
   item_icon: {fileID: 4553666551334449874, guid: f2e7092a869e94e4eb67b46e76193c31, type: 3}
+  reward_type: 31

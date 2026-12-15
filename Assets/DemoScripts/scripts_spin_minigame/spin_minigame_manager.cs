@@ -176,14 +176,11 @@ public class spin_minigame_manager : MonoBehaviour
         current_zone_type = zone_type;
 
         ref_spin_manager.SetZoneType(zone_type, ScaledRewardList(current_rewards), forceSet);
-        //Debug.Log("Zone changed to: " + current_zone_type.ToString());
 
     }
 
     public void TriggerLose()
     {
-        // Handle the lose condition here
-        Debug.Log("Player has lost the round.");
         // We can add additional logic for losing, such as showing a UI panel or deducting currency.
         ref_loseview_popup.GetComponent<ui_spin_loseview_box>().ShowLoseView();
     }
@@ -282,23 +279,10 @@ public class spin_minigame_manager : MonoBehaviour
         // Here we handle the logic for claiming the rewards.
         foreach (RewardEntry item in collected_items)
         {
-            Debug.Log($"Claimed {item.amount} of {item.item_data.item_id}");
 
-            // Add logic to add the item to the player's inventory or currency.
-            if (item.item_data.item_id == "cash")
-            {
-                int current_cash = ref_player_currency_manager.GetPlayerCash();
-                ref_player_currency_manager.UpdatePlayerCash(current_cash + item.amount);
-            }
-            else if (item.item_data.item_id == "gold")
-            {
-                int current_gold = ref_player_currency_manager.GetPlayerGold();
-                ref_player_currency_manager.UpdatePlayerGold(current_gold + item.amount);
-            }
-            else
-            {
-                // Handle other item types if necessary.
-            }
+            ref_player_currency_manager.AddToPlayerInventory(item.item_data.reward_type, item.amount);
+
+
         }
 
         ref_audio_source.PlayOneShot(sfx_leave, 1f);

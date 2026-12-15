@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: sniper_points
   display_name: Sniper Points
   item_icon: {fileID: -7945518785706051274, guid: 1cf661a7645626644b2d2a21a803ed45, type: 3}
+  reward_type: 29

@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: smg_points
   display_name: SMG Points
   item_icon: {fileID: -3075865980929577406, guid: 3733c587731345c43aaef5f54fede4aa, type: 3}
+  reward_type: 28

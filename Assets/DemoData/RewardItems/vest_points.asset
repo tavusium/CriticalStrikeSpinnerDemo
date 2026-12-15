@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: vest_points
   display_name: Vest Points
   item_icon: {fileID: -2185946192342508019, guid: 8141dc40370012349acc620c84f7ea35, type: 3}
+  reward_type: 33

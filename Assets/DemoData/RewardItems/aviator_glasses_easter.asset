@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: aviator_glasses_easter
   display_name: Aviator Glasses
   item_icon: {fileID: -1109620717404360278, guid: 67a37a8a03a5ac9459257b514e4f2dda, type: 3}
+  reward_type: 3

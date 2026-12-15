@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: submachine_points
   display_name: Submachine Points
   item_icon: {fileID: -8792952003602973859, guid: 6ba1046805b66b44a8cc628d4530069a, type: 3}
+  reward_type: 30

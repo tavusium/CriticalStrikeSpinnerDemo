@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: cash
   display_name: Cash
   item_icon: {fileID: 7347395048315886003, guid: dc2c8cefcc8274841985092edfa31ce5, type: 3}
+  reward_type: 1

@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: shotgun_points
   display_name: Shotgun Points
   item_icon: {fileID: 2286349338612529309, guid: a3202f217c37d2f47a8f02d73b36dc00, type: 3}
+  reward_type: 27

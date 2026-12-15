@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: mle_bayonet_easter_time
   display_name: Easter Bayonet
   item_icon: {fileID: 4456147647422321989, guid: 11cd6dcfc9d954246b282c3d5a1fec59, type: 3}
+  reward_type: 17

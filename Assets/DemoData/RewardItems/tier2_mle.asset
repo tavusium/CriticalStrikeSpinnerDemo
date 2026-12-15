@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: tier2_mle
   display_name: Tier-2 MLE
   item_icon: {fileID: 4658459910315597717, guid: 0f736f6a92273764189067c2529d6c21, type: 3}
+  reward_type: 21

@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: grenade_m26
   display_name: M26
   item_icon: {fileID: -2454836664500087739, guid: 7a00b124f03f7a74b80c8cea4baa9a9d, type: 3}
+  reward_type: 12

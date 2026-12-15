@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: chest_super
   display_name: Super Chest
   item_icon: {fileID: 2007470547269033222, guid: f715e6ff4d1e4dd4592d6ad7203da0a4, type: 3}
+  reward_type: 11

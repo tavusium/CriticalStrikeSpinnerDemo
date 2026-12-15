@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: helmet_pumpkin
   display_name: Pumpkin Helmet
   item_icon: {fileID: -427936682113137119, guid: 8399c9bf6334c624fb0f922d29c77ebe, type: 3}
+  reward_type: 16

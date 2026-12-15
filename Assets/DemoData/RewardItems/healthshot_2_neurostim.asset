@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: healthshot_2_neurostim
   display_name: Neurostim Shot
   item_icon: {fileID: 3833793503973785886, guid: c3c6ebef7113228448322761d2f5616a, type: 3}
+  reward_type: 14

@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: grenade_m67
   display_name: M67
   item_icon: {fileID: 4918657833184530095, guid: 15cf9d3593a6c9d4ab1b1ee99d2c9313, type: 3}
+  reward_type: 13

@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: chest_big
   display_name: Big Chest
   item_icon: {fileID: -4484712888270843647, guid: 9d753d22ea865b043abdba7d496651aa, type: 3}
+  reward_type: 5

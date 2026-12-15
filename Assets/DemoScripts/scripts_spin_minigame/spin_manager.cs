@@ -43,11 +43,11 @@ public class Spin_Manager : MonoBehaviour
 
     // Lists of item IDs for different sound effects
     // There can be better ways to do this, but for now, this is a simple approach.
-    private List<string> cash_sfx_id_list = new List<string>
-    { "cash", "armor_points", "knife_points", "pistol_points", "rifle_points",
-        "shotgun_points", "sniper_points", "smg_points", "vest_points", "submachine_points" };
-    private List<string> gold_sfx_id_list = new List<string>
-    { "gold", "grenade_m26", "grenade_m67", "molotov", "healthshot_2_regenerator", "healthshot_2_neurostim" };
+    private List<SpinRewardType> cash_sfx_id_list = new List<SpinRewardType>
+    { SpinRewardType.Cash, SpinRewardType.PointsArmor, SpinRewardType.PointsKnife, SpinRewardType.PointsPistol, SpinRewardType.PointsRifle,
+        SpinRewardType.PointsShotgun, SpinRewardType.PointsSniper, SpinRewardType.PointsSMG, SpinRewardType.PointsVest, SpinRewardType.PointsSubmachine };
+    private List<SpinRewardType> gold_sfx_id_list = new List<SpinRewardType>
+    { SpinRewardType.Gold, SpinRewardType.GrenadeM26, SpinRewardType.GrenadeM67, SpinRewardType.Molotov, SpinRewardType.Healthshot2Regenerator, SpinRewardType.Healthshot2Neurostim };
 
 
     // Wheel states
@@ -184,7 +184,6 @@ public class Spin_Manager : MonoBehaviour
             // Get the landed item based on the landed index and the current awards from the minigame manager
             RewardEntry landed_award = ref_spin_minigame_manager.current_rewards.reward_list[landed_index];
 
-            Debug.Log("Landed on item: " + landed_award.item_data.display_name + " with value: " + landed_award.amount);
 
             DOVirtual.DelayedCall(0.15f, () =>
             {
@@ -200,7 +199,7 @@ public class Spin_Manager : MonoBehaviour
     private void ProcessSpinRoundOutcome(RewardEntry landed_reward)
     {
 
-        if (landed_reward.item_data.item_id != "bomb")
+        if (landed_reward.item_data.reward_type != SpinRewardType.Bomb)
         {
             // Update the round.
             ui_comp_reward_entry entry = ref_spin_minigame_manager.AcquireRewardAtIndex(landed_index); // This will be animated
@@ -208,7 +207,7 @@ public class Spin_Manager : MonoBehaviour
             // Spawn flying effects based on the landed reward amount.
             int num_of_fly_effects = landed_reward.amount < 10 ? landed_reward.amount : 15;
 
-            if (landed_reward.amount == 1 || landed_reward.item_data.item_id == "gold") // Valuable Outcome
+            if (landed_reward.amount == 1 || landed_reward.item_data.reward_type == SpinRewardType.Gold) // Valuable Outcome
             {
                 ref_audio_source.PlayOneShot(sfx_outcome_item_valuable, 1f);
             }
@@ -227,11 +226,11 @@ public class Spin_Manager : MonoBehaviour
 
             DOVirtual.DelayedCall(1f, () =>
             {
-                if (cash_sfx_id_list.Contains(landed_reward.item_data.item_id))
+                if (cash_sfx_id_list.Contains(landed_reward.item_data.reward_type))
                 {
                     ref_audio_source.PlayOneShot(sfx_collect_cash, 1f);
                 }
-                else if (gold_sfx_id_list.Contains(landed_reward.item_data.item_id))
+                else if (gold_sfx_id_list.Contains(landed_reward.item_data.reward_type))
                 {
                     ref_audio_source.PlayOneShot(sfx_collect_gold, 1f);
                 }

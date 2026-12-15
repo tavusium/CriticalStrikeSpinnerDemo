@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: tier3_sniper
   display_name: Tier-3 Sniper
   item_icon: {fileID: -3878008160132674235, guid: bce542a4b4bc7e548b473c2e40a6ef5f, type: 3}
+  reward_type: 24

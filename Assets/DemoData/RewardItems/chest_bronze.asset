@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: chest_bronze
   display_name: Bronze Chest
   item_icon: {fileID: -5565546922251183214, guid: 1aa3ec601a48c414e9027514545c57f4, type: 3}
+  reward_type: 6

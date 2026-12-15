@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: baseball_cap_easter
   display_name: Baseball Cap
   item_icon: {fileID: -5733527284831398832, guid: e181f0c33c3d63f44b5806d992206ed4, type: 3}
+  reward_type: 4

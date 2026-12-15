@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: chest_small
   display_name: Small Chest
   item_icon: {fileID: 4795384191674714579, guid: aedcd248494a30e4d9bcd36051293709, type: 3}
+  reward_type: 9

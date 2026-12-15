@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: tier1_shotgun
   display_name: Tier-1 Shotgun
   item_icon: {fileID: -5281350351124101004, guid: 39dd69b623b555c4e92b36c2ddb9c1f3, type: 3}
+  reward_type: 20

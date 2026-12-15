@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: molotov
   display_name: Molotov
   item_icon: {fileID: -3161244886251355856, guid: 6b05219be0ad0b747814b115b37c66f6, type: 3}
+  reward_type: 19

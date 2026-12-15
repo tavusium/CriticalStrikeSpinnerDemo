@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: healthshot_2_regenerator
   display_name: Regeneration Shot
   item_icon: {fileID: 7017515970967946093, guid: 6a292c2009a637f4fa371be79d9cde9d, type: 3}
+  reward_type: 15

@@ -30,3 +30,12 @@
 
     Again, Multipliers and the Calculation can be changed and optimized however you like.
 
+• (4. Pay out or store every collected item on claim, using typed reward/currency definitions instead of "cash"/"gold" strings. )
+    SpinRewardType<enum> added.
+    Item data is updated accordingly in the editor.
+    String IDs for item type checks replaced with a type-safe enum.
+
+    Player Inventory is now represented in Player Currency Manager with a basic dictionary, with an add to inventory method.
+
+    I'm not sure that if you expect me to show the current inventory somewhere, but this is not stated anywhere,
+    so the inventory is just a data in the memory for now.

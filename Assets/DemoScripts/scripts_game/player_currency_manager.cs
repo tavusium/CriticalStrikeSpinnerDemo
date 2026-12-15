@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -18,6 +19,9 @@ public class player_currency_manager : MonoBehaviour
     [SerializeField] private AudioSource ref_audio_source;
     [SerializeField] private AudioClip sfx_update_cash;
     [SerializeField] private AudioClip sfx_update_gold;
+
+    [Header("Player Inventory")]
+    public Dictionary<SpinRewardType, int> player_inventory = new();
 
 
 
@@ -79,6 +83,34 @@ public class player_currency_manager : MonoBehaviour
     }
 
 
+    public void AddToPlayerInventory(SpinRewardType item_type, int amount)
+    {
 
+        if (amount <= 0) return;
+
+        else if (item_type == SpinRewardType.Cash)
+        {
+            UpdatePlayerCash(player_currency_cash + amount);
+            return;
+        }
+
+        else if (item_type == SpinRewardType.Gold)
+        {
+            UpdatePlayerGold(player_currency_gold + amount);
+            return;
+        }
+
+        else if (player_inventory.ContainsKey(item_type))
+        {
+            player_inventory[item_type] += amount;
+        }
+
+        else
+        {
+            player_inventory[item_type] = amount;
+        }
+    }
+
+    // Check and Remove methods can be added here for inventory management if needed in the future.
 
 }

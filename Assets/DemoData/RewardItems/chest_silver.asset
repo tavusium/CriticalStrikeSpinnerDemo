@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: chest_silver
   display_name: Silver Chest
   item_icon: {fileID: -2329269481691633362, guid: 583ce00d7dc79f443a1fa20f4835fad9, type: 3}
+  reward_type: 8

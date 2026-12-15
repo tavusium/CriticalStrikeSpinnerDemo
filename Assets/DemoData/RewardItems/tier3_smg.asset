@@ -15,3 +15,4 @@ MonoBehaviour:
   item_id: tier3_smg
   display_name: Tier-3 SMG
   item_icon: {fileID: -7069822948184546093, guid: 3584db9a15ffe4045b03a5c8aad9ea73, type: 3}
+  reward_type: 23
