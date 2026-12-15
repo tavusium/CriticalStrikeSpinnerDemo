@@ -51,4 +51,9 @@
     Every Tween is Linked to its owner.
     Every AddListener has its RemoveListener, project-wide.
 
+
+• (8. Destroy or recycle old round-counter items instead of growing the child list each round.)
+    After the zone 13, left-most side counter content becomes invisible, hence destroy.
+    ~cant believe i forgot to do this before~
+
     

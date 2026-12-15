@@ -12,6 +12,8 @@ using UnityEngine.UI;
 
 public class spin_counter_manager : MonoBehaviour
 {
+    private const int COUNTER_MAX_ITEMS = 15; // Maximum number of items to display in the spin counter.
+
 
     [Header("TEST Animation Settings")]
     // These values can be fixed.
@@ -87,11 +89,11 @@ public class spin_counter_manager : MonoBehaviour
 
         }
 
-}
+    }
 
     public void Increment(int new_round, int safe_per_rounds, int super_per_rounds)
     {
-        _CreateAndAddNewItem(new_round + 7, safe_per_rounds, super_per_rounds);
+        CreateAndAddNewItem(new_round + 7, safe_per_rounds, super_per_rounds);
 
 
         for (int i = 0; i < ref_spin_counter_masked_container_images.transform.childCount; i++)
@@ -104,13 +106,12 @@ public class spin_counter_manager : MonoBehaviour
             if (ref_spin_counter_masked_container_images.transform.childCount - 8 == i) // Ingoing
             {
                 // Move the ingoing item image.
-                rect_item_image.DOAnchorPosX(rect_item_image.anchoredPosition.x - 140f, ingoing_duration)
+                rect_item_image.DOAnchorPosX(rect_item_image.anchoredPosition.x - 140f, ingoing_duration).SetLink(child_image)
                 .SetEase(Ease.OutSine)
-                .SetDelay(ingoing_delay)
-                .SetLink(gameObject);
+                .SetDelay(ingoing_delay);
 
                 // Move the ingoing item text. Process is divided into two parts to allow for a slight delay before the second movement, creating a more dynamic effect.
-                rect_item_text.DOAnchorPosX(rect_item_text.anchoredPosition.x - 70f, ingoing_duration / 2f).SetLink(gameObject)
+                rect_item_text.DOAnchorPosX(rect_item_text.anchoredPosition.x - 70f, ingoing_duration / 2f).SetLink(child_text)
                 .OnComplete(() =>
                 {
                     rect_item_text.DOAnchorPosX(rect_item_text.anchoredPosition.x - 70f, ingoing_duration / 2f)
@@ -119,7 +120,7 @@ public class spin_counter_manager : MonoBehaviour
                 });
 
                 // Fade out the ingoing item text.
-                child_text.GetComponent<TMP_Text>().DOFade(0f, 0.1f).SetLink(gameObject)
+                child_text.GetComponent<TMP_Text>().DOFade(0f, 0.1f).SetLink(child_text)
                 .OnComplete(() =>
                 {
                     // After fading out, change the color of the ingoing item text to the new indicated color.
@@ -129,7 +130,7 @@ public class spin_counter_manager : MonoBehaviour
                 });
 
                 // Unfade the ingoing item text.
-                child_text.GetComponent<TMP_Text>().DOFade(1f, 0.3f).SetDelay(ingoing_text_unfade_delay).SetLink(gameObject)
+                child_text.GetComponent<TMP_Text>().DOFade(1f, 0.3f).SetDelay(ingoing_text_unfade_delay).SetLink(child_text)
                 .OnComplete(() =>
                 {
                     // Play the audio clip after the ingoing item text has fully unfaded.    
@@ -144,31 +145,31 @@ public class spin_counter_manager : MonoBehaviour
             {
                 // Move the outgoing item image.
                 rect_item_image.DOAnchorPosX(rect_item_image.anchoredPosition.x - 140f, outgoing_duration)
-                .SetLink(gameObject)
+                .SetLink(child_image)
                 .SetEase(Ease.Linear)
                 .SetDelay(outgoing_delay);
 
                 // Move the outgoing item text.
                 rect_item_text.DOAnchorPosX(rect_item_text.anchoredPosition.x - 140f, 0.8f)
-                .SetLink(gameObject)
+                .SetLink(child_text)
                 .SetEase(Ease.OutSine)
                 .SetDelay(outgoing_delay);
 
                 // Fade out the outgoing item text and then change its color to the new indicated color.
-                child_text.GetComponent<TMP_Text>().DOFade(0f, 0.2f).SetLink(gameObject)
+                child_text.GetComponent<TMP_Text>().DOFade(0f, 0.2f).SetLink(child_text)
                 .OnComplete(() =>
                 {
                     child_text.GetComponent<TMP_Text>().color = new Color(0.9f, 0.9f, 0.9f, 0);
                 });
 
                 // Unfade the outgoing item text.
-                child_text.GetComponent<TMP_Text>().DOFade(1f, 0.3f).SetDelay(outgoing_text_unfade_delay).SetLink(gameObject);
+                child_text.GetComponent<TMP_Text>().DOFade(1f, 0.3f).SetDelay(outgoing_text_unfade_delay).SetLink(child_text);
             }
             else // Others
             {
-                rect_item_image.DOAnchorPosX(rect_item_image.anchoredPosition.x - 120f, 0.8f).SetLink(gameObject)
+                rect_item_image.DOAnchorPosX(rect_item_image.anchoredPosition.x - 120f, 0.8f).SetLink(child_image)
                 .SetEase(Ease.OutSine);
-                rect_item_text.DOAnchorPosX(rect_item_text.anchoredPosition.x - 120f, 0.8f).SetLink(gameObject)
+                rect_item_text.DOAnchorPosX(rect_item_text.anchoredPosition.x - 120f, 0.8f).SetLink(child_text)
                 .SetEase(Ease.OutSine);
             }
 
@@ -177,7 +178,7 @@ public class spin_counter_manager : MonoBehaviour
 
     }
 
-    private void _CreateAndAddNewItem(int index, int safe_per_rounds, int super_per_rounds)
+    private void CreateAndAddNewItem(int index, int safe_per_rounds, int super_per_rounds)
     {
 
         GameObject item_image = Instantiate(
@@ -199,6 +200,14 @@ public class spin_counter_manager : MonoBehaviour
         item_text.GetComponentInChildren<TMP_Text>().text = index.ToString();
         item_text.GetComponentInChildren<TMP_Text>().color = DetermineTextColor(index, safe_per_rounds, super_per_rounds);
         item_image.GetComponent<Image>().color = DetermineBackgroundColor(index, safe_per_rounds, super_per_rounds);
+
+
+        if (ref_spin_counter_masked_container_images.transform.childCount > COUNTER_MAX_ITEMS)
+        {
+            // Remove the oldest item if there are more than 15 items.
+            Destroy(ref_spin_counter_masked_container_images.transform.GetChild(0).gameObject);
+            Destroy(ref_spin_counter_masked_container_texts.transform.GetChild(0).gameObject);
+        }
 
     }
 
