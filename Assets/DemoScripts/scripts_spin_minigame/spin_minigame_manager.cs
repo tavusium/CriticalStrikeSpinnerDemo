@@ -108,14 +108,22 @@ public class spin_minigame_manager : MonoBehaviour
             next_zone_type = SpinWheelZoneType.RiskZone;
             current_rewards = bronze_wheel_rewards;
         }
+
+        // Safe Zone X | Super Zone X boxes. Top-Right
         ref_spin_zone_manager.UpdateZoneBoxes(next_zone_type, current_spin_round, safe_per_rounds, super_per_rounds);
+
+        // Update The Zone counter bar on the Top of the screen.
         ref_spin_counter_manager.Increment(current_spin_round, safe_per_rounds, super_per_rounds);
-        SetZone(next_zone_type);
+
+
+        SetZone(next_zone_type, true);
     }
 
     public ui_comp_reward_entry AcquireRewardAtIndex(int index)
     {
-        RewardEntry reward = current_rewards.reward_list[index];
+        RewardEntry reward = ScaledReward(current_rewards.reward_list[index]);
+
+
         ui_comp_reward_entry entry = null;
 
         // We should check if the same award already exists in the collected_items list. If it does, we can just increase the amount.
@@ -137,7 +145,7 @@ public class spin_minigame_manager : MonoBehaviour
         entry = Instantiate(prefab_content_entry, ref_content_panel.transform);
 
         // Setup triggers the animation for the amount text !!
-        entry.Setup(current_rewards.reward_list[index].item_data, current_rewards.reward_list[index].amount);
+        entry.Setup(reward.item_data, reward.amount);
 
 
         LayoutRebuilder.ForceRebuildLayoutImmediate(
@@ -160,12 +168,14 @@ public class spin_minigame_manager : MonoBehaviour
     }
 
 
+
     private void SetZone(SpinWheelZoneType zone_type, bool forceSet = false)
     {
         if (current_zone_type == zone_type && !forceSet) return;
 
         current_zone_type = zone_type;
-        ref_spin_manager.SetZoneType(zone_type, current_rewards, forceSet);
+
+        ref_spin_manager.SetZoneType(zone_type, ScaledRewardList(current_rewards), forceSet);
         //Debug.Log("Zone changed to: " + current_zone_type.ToString());
 
     }
@@ -182,6 +192,27 @@ public class spin_minigame_manager : MonoBehaviour
     public int CalculateReviveCost()
     {
         return base_revive_cost * (int)Mathf.Pow(revive_cost_multiplier, num_revives);
+    }
+
+    private RewardEntry ScaledReward(RewardEntry reward)
+    {
+        return new RewardEntry
+        {
+            item_data = reward.item_data,
+            amount = Mathf.Max(1, Mathf.FloorToInt(reward.amount * current_spin_round / 2.2f)) // Scale the reward based on the current spin round.
+        };
+    }
+
+    private spin_wheel_zone_reward_list ScaledRewardList(spin_wheel_zone_reward_list reward_list)
+    {
+        spin_wheel_zone_reward_list scaled_list = ScriptableObject.CreateInstance<spin_wheel_zone_reward_list>();
+
+        for (int i = 0; i < reward_list.reward_list.Length; i++)
+        {
+            scaled_list.reward_list[i] = ScaledReward(reward_list.reward_list[i]);
+        }
+
+        return scaled_list;
     }
 
 
@@ -203,7 +234,6 @@ public class spin_minigame_manager : MonoBehaviour
             ref_audio_source.PlayOneShot(sfx_revive, 1f);
 
             ref_spin_manager.EnableSpinButton();
-            ref_spin_manager.EnableLeaveButton();
 
             // Allow the player to continue spinning
         }
@@ -290,7 +320,6 @@ public class spin_minigame_manager : MonoBehaviour
         ref_loseview_popup.SetActive(false); // Hide the loseview popup
         ref_lastchance_popup.SetActive(false); // Hide the lastchance popup
         ref_leave_popup.SetActive(false); // Hide the leave popup
-        ref_spin_manager.DisableLeaveButton(); // Disable the leave button, TODO: is neccessary?
         ref_spin_counter_manager.ResetSpinCounter(safe_per_rounds, super_per_rounds);
         ref_ui_mainscreen_manager.ShowMainScreen(); // Show the main screen UI
 
@@ -321,7 +350,6 @@ public class spin_minigame_manager : MonoBehaviour
         ref_spin_zone_manager.UpdateZoneBoxes(SpinWheelZoneType.RiskZone, 0, safe_per_rounds, super_per_rounds);
         ref_ui_minigame.SetActive(true);
         SetZone(SpinWheelZoneType.RiskZone, true);
-        ref_spin_manager.EnableLeaveButton();
         ref_spin_manager.EnableSpinButton();
         ref_ui_mainscreen_manager.HideMainScreen(); // Hide the main screen UI
         ref_spin_counter_manager.ResetSpinCounter(safe_per_rounds, super_per_rounds);

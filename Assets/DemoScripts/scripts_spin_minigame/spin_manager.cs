@@ -51,6 +51,7 @@ public class Spin_Manager : MonoBehaviour
 
 
     // Wheel states
+    private SpinWheelZoneType current_zone_type = SpinWheelZoneType.RiskZone;
     private bool is_spinning = false;
     private int landed_index = 0;
 
@@ -99,12 +100,14 @@ public class Spin_Manager : MonoBehaviour
 
     public void SetZoneType(SpinWheelZoneType zone_type, spin_wheel_zone_reward_list rewards, bool is_silent = false)
     {
+        current_zone_type = zone_type;
 
         if (is_silent)
         {
             // Update the wheel's appearance and data based on the zone type
             ref_wheel_barrel_component.ReconstructBarrel(rewards);
             SwitchWheelZoneUI(zone_type);
+            UpdateLeaveButtonState();
             return;
         }
 
@@ -137,7 +140,11 @@ public class Spin_Manager : MonoBehaviour
             ref_wheel_collection.transform.DOLocalRotate(new Vector3(0, 180f, 0), 0.5f, RotateMode.FastBeyond360)
             .SetRelative()
             .SetEase(Ease.OutSine)
-            .OnComplete(() => EnableSpinButton());
+            .OnComplete(() =>
+            {
+                EnableSpinButton();
+                UpdateLeaveButtonState();
+            });
 
         });
 
@@ -159,7 +166,7 @@ public class Spin_Manager : MonoBehaviour
         float spin_angle = 45f * forward_index + 1080f; // Each index spans 45 degrees.
 
         DisableSpinButton();
-        DisableLeaveButton();
+        UpdateLeaveButtonState();
 
         // Play the spin sound effect
         ref_audio_source.PlayOneShot(sfx_barrel_spin);
@@ -187,7 +194,6 @@ public class Spin_Manager : MonoBehaviour
         });
 
 
-        // Check if the landed award is a bomb
 
     }
 
@@ -239,9 +245,9 @@ public class Spin_Manager : MonoBehaviour
 
             DOVirtual.DelayedCall(1.75f, () =>
             {
-                EnableLeaveButton();
-                EnableSpinButton();
                 ref_spin_minigame_manager.IncreaseSpinRound();
+                UpdateLeaveButtonState();
+                EnableSpinButton();
             });
 
 
@@ -288,6 +294,24 @@ public class Spin_Manager : MonoBehaviour
     }
 
 
+    private void UpdateLeaveButtonState()
+    {
+        bool shouldEnable =
+            !is_spinning &&
+            (current_zone_type == SpinWheelZoneType.SafeZone ||
+             current_zone_type == SpinWheelZoneType.SuperZone);
+
+        if (ref_ui_rewards_leave_button.interactable == shouldEnable)
+            return;
+
+        ref_ui_rewards_leave_button.interactable = shouldEnable;
+        ref_ui_rewards_leave_button.image.DOFade(
+            shouldEnable ? 1f : 0.5f, 0.2f);
+    }
+
+
+
+
     public void DisableSpinButton()
     {
         ref_spin_button.interactable = false;
@@ -298,18 +322,6 @@ public class Spin_Manager : MonoBehaviour
     {
         ref_spin_button.interactable = true;
         ref_spin_button.image.DOFade(1f, 0.2f);
-    }
-
-    public void DisableLeaveButton()
-    {
-        ref_ui_rewards_leave_button.interactable = false;
-        ref_ui_rewards_leave_button.image.DOFade(0.5f, 0.2f);
-    }
-
-    public void EnableLeaveButton()
-    {
-        ref_ui_rewards_leave_button.interactable = true;
-        ref_ui_rewards_leave_button.image.DOFade(1f, 0.2f);
     }
 
 }

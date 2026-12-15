@@ -2,6 +2,11 @@ using UnityEngine;
 using DG.Tweening;
 using TMPro;
 
+
+// Two zone indicator boxes on the Top-Right of the minigame screen.
+// Safe X and Super X, where X is the next round number that will trigger the respective zone.
+
+
 public class spin_zone_manager : MonoBehaviour
 {
     [Header("UI References")]
@@ -13,7 +18,6 @@ public class spin_zone_manager : MonoBehaviour
     [SerializeField] private TMP_Text ref_super_zone_value;
 
 
-    //private SpinWheelZoneType current_zone_type = SpinWheelZoneType.RiskZone;
 
 
     public void UpdateZoneBoxes(
@@ -39,7 +43,6 @@ public class spin_zone_manager : MonoBehaviour
             x => ref_super_zone_value.text = x.ToString(),
             next_super_round, 3f);
 
-        //current_zone_type = zone_type;
     }
 
 }

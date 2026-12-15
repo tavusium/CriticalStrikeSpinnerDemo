@@ -87,50 +87,11 @@ public class spin_counter_manager : MonoBehaviour
 
         }
 
-        /*
-        // OLD METHOD
-        // Create initial list
-        for (int i = 0; i < 8; i++)
-        {
-            GameObject item = Instantiate(
-                spin_counter_item_prefab,
-                ref_spin_counter_masked_container_images.transform
-            );
-
-            RectTransform rect = item.GetComponent<RectTransform>();
-
-            item.GetComponentInChildren<TMP_Text>().text = (i + 1).ToString(); // Set the text to the round number (1-based index)
-
-            // TODO: POSITIONING SHOULD RESPECT THE MASKED CONTAINER'S SIZE AND ANCHOR POINTS, NOT HARDCODED VALUES
-
-            if (i == 0)
-            {
-                rect.anchoredPosition = new Vector2(0f, 0f);
-
-                item.GetComponent<Image>().enabled = true; // Enable the first item
-                item.GetComponent<RectTransform>().sizeDelta = new Vector2(142f, 142f); // Scale the first item to be larger
-                item.GetComponentInChildren<TMP_Text>().color = DetermineTextColor(i + 1, safe_per_rounds, super_per_rounds, true);
-
-            }
-            else
-            {
-                rect.anchoredPosition = new Vector2(140f + 120f * (i - 1), 0f);
-
-                item.GetComponent<Image>().enabled = false; // Disable Background
-
-                item.GetComponentInChildren<TMP_Text>().color = DetermineTextColor(i + 1, safe_per_rounds, super_per_rounds);
-
-            }
-
-            item.GetComponent<Image>().color = DetermineBackgroundColor(i + 1, safe_per_rounds, super_per_rounds);
-
-        }
-        */
-    }
+}
 
     public void Increment(int new_round, int safe_per_rounds, int super_per_rounds)
     {
-        CreateAndAddNewItem(new_round + 7, safe_per_rounds, super_per_rounds);
+        _CreateAndAddNewItem(new_round + 7, safe_per_rounds, super_per_rounds);
 
 
         for (int i = 0; i < ref_spin_counter_masked_container_images.transform.childCount; i++)
@@ -211,89 +172,9 @@ public class spin_counter_manager : MonoBehaviour
 
         }
 
-        /*
-        // OLD METHOD
-        CreateAndAddNewItem(new_round + 7, safe_per_rounds, super_per_rounds);
-
-
-        int index = 0;
-        foreach (RectTransform child in
-                 ref_spin_counter_masked_container_images.transform)
-        {
-            if (ref_spin_counter_masked_container_images.transform.childCount - 8 == index)
-            {
-                // NEW Indicated Item / Upcoming round, being indicated now
-                child.DOAnchorPosX(child.anchoredPosition.x - 140f, 0.5f)
-                .SetEase(Ease.InOutSine);
-                child.GetComponent<Image>().enabled = true;
-
-
-                child.GetComponent<RectTransform>().sizeDelta = new Vector2(0f, 142f);
-
-                DOVirtual.Vector2(new Vector2(0f, 142f), new Vector2(142f, 142f), ingoing_duration,
-                value => child.GetComponent<RectTransform>().sizeDelta = value)
-                .SetEase(Ease.OutSine)
-                .SetDelay(ingoing_delay).OnStart(() =>
-                {
-                    child.GetComponentInChildren<TMP_Text>().color = DetermineTextColor(new_round, safe_per_rounds, super_per_rounds, true);
-
-                });
-
-
-            }
-            else if (ref_spin_counter_masked_container_images.transform.childCount - 8 - 1 == index)
-            {
-                // Previous Indicated Item / previously indicated round, now moving to normal
-                child.DOAnchorPosX(child.anchoredPosition.x - 140f, 0.5f)
-                .SetEase(Ease.InOutSine);
-                //child.GetComponent<RectTransform>().sizeDelta = new Vector2(120f, 120f);
-                //child.GetComponentInChildren<TMP_Text>().color = new Color(0.9f, 0.9f, 0.9f, 1);
-
-
-                DOVirtual.Vector2(new Vector2(142f, 142f), new Vector2(0f, 142f), outgoing_duration,
-                value => child.GetComponent<RectTransform>().sizeDelta = value)
-                .SetEase(Ease.InSine)
-                .SetDelay(outgoing_delay).OnStart(() =>
-                {
-                    child.GetComponentInChildren<TMP_Text>().color = new Color(0.9f, 0.9f, 0.9f, 1);
-
-                })
-                .OnComplete(() =>
-                {
-                    child.GetComponent<Image>().enabled = false;
-
-                });
-
-
-            }
-            else
-            {
-                // Others
-                child.DOAnchorPosX(child.anchoredPosition.x - 120f, 0.5f)
-                .SetEase(Ease.InOutSine);
-
-            }
-
-
-
-
-            index++;
-        }
-
-
-        DOVirtual.DelayedCall(1f, () =>
-        {
-            // After the animation completed, remove the first item 
-            if (new_round > 7)
-            {
-                Destroy(ref_spin_counter_masked_container_images.transform.GetChild(0).gameObject);
-            }
-        });
-        */
-
     }
 
-    private void CreateAndAddNewItem(int index, int safe_per_rounds, int super_per_rounds)
+    private void _CreateAndAddNewItem(int index, int safe_per_rounds, int super_per_rounds)
     {
 
         GameObject item_image = Instantiate(
@@ -316,23 +197,6 @@ public class spin_counter_manager : MonoBehaviour
         item_text.GetComponentInChildren<TMP_Text>().color = DetermineTextColor(index, safe_per_rounds, super_per_rounds);
         item_image.GetComponent<Image>().color = DetermineBackgroundColor(index, safe_per_rounds, super_per_rounds);
 
-
-        /*
-        // OLD METHOD
-        GameObject item = Instantiate(
-            spin_counter_item_prefab,
-            ref_spin_counter_masked_container_images.transform
-        );
-
-        RectTransform rect = item.GetComponent<RectTransform>();
-        rect.anchoredPosition = new Vector2(140f + 120f * 7, 0f); // Always place outside the visible area to the right
-
-        item.GetComponentInChildren<TMP_Text>().text = index.ToString();
-        item.GetComponentInChildren<TMP_Text>().color = DetermineTextColor(index, safe_per_rounds, super_per_rounds);
-        item.GetComponent<Image>().color = DetermineBackgroundColor(index, safe_per_rounds, super_per_rounds);
-        item.GetComponent<Image>().enabled = false; // Disable Background
-        return item;
-        */
     }
 
 

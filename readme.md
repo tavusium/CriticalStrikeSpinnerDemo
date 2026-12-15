@@ -1,3 +1,32 @@
 ~~~~~ Revision 1 Update Notes ~~~~~
 
-• Ads Revive Option Removed. (2. Remove the free unlimited ad revive or give it a real, exhaustible cost. )
+
+• (1. Gate Leave on not spinning and Safe/Super zone from one place; stop re-enabling it after every spin.)
+    Demo Guides states:
+        "Player can choose to leave when wheel is not spinning and when the zone is safe or at the super zone."
+
+    I don't really understand that if the leave button should be enabled anytime, or only when the zone is safe/super.
+
+    The revision statement says stop re-enabling it after every spin, so I decided that is will be only
+    enabled in the beginning of a safe/super zone while not spinning.
+
+• (2. Remove the free unlimited ad revive or give it a real, exhaustible cost. )
+    Ads Revive Option Removed. 
+
+• (3. Add zone-based reward scaling so risk zones stop reusing identical bronze rewards.)
+    We have two options here: Pre-defined reward sets for each zone, 
+    which are indefinitely many with a possible soft cap;
+    or a multiplier that scales the rewards by the zone counter.
+
+    I don't know which one do you want, but I would do the first option in production,
+    with an ending, something like the 2nd super zone.
+    Yet, I find this unnecessary for the demo. It can be done with just a list of reward data,
+    defined in the editor using a ScriptableObject class.
+
+    For the demo, I implemented a multiplier that scales the bronze rewards.
+
+    Beauty of the resulting integers can be manipulated easily later as a design choice, if requested. 
+    For example, 5454 -> 5450, 68 -> 65, 15213 -> 15200
+
+    Again, Multipliers and the Calculation can be changed and optimized however you like.
+
