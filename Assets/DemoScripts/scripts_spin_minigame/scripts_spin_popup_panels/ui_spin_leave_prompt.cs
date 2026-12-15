@@ -18,10 +18,17 @@ public class ui_spin_leave_prompt : MonoBehaviour
 
 
 
-    private void Awake()
+
+    private void OnEnable()
     {
         ref_button_leave_claim.onClick.AddListener(OnClaimClicked);
         ref_button_leave_goback.onClick.AddListener(OnGoBackClicked);
+    }
+
+    private void OnDisable()
+    {
+        ref_button_leave_claim.onClick.RemoveListener(OnClaimClicked);
+        ref_button_leave_goback.onClick.RemoveListener(OnGoBackClicked);
     }
 
     private void OnClaimClicked()

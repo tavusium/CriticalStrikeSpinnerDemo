@@ -39,7 +39,8 @@ public class ui_spin_loseview_box : MonoBehaviour
 
 
 
-    private void Awake()
+
+    private void OnEnable()
     {
         ref_button_loseview_giveup.onClick.AddListener(OnGiveUpClicked);
         ref_button_loseview_revive_gold.onClick.AddListener(OnReviveGoldClicked);
@@ -48,20 +49,26 @@ public class ui_spin_loseview_box : MonoBehaviour
 
     }
 
+    private void OnDisable()
+    {
+        ref_button_loseview_giveup.onClick.RemoveListener(OnGiveUpClicked);
+        ref_button_loseview_revive_gold.onClick.RemoveListener(OnReviveGoldClicked);
+    }
+
     private void AnimateShow()
     {
-        GetComponent<Image>().DOFade(1f, 0.25f)
+        GetComponent<Image>().DOFade(1f, 0.25f).SetLink(gameObject)
             .SetEase(Ease.Linear);
 
-        ref_loseview_card.GetComponent<Image>().DOFade(1f, 0.10f)
+        ref_loseview_card.GetComponent<Image>().DOFade(1f, 0.10f).SetLink(gameObject)
             .SetEase(Ease.Linear);
 
         ref_loseview_text_box.transform.SetLocalPositionAndRotation(new Vector3(0, 1600, 0), Quaternion.identity);
-        ref_loseview_text_box.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, -120f, 0), 0.75f)
+        ref_loseview_text_box.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, -120f, 0), 0.75f).SetLink(gameObject)
             .SetEase(Ease.OutSine);
 
         ref_loseview_card.transform.SetLocalPositionAndRotation(new Vector3(0, -1600f, 0), Quaternion.identity);
-        ref_loseview_card.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, -30f, 0), 0.15f)
+        ref_loseview_card.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, -30f, 0), 0.15f).SetLink(gameObject)
             .SetEase(Ease.Linear);
     }
 
@@ -70,12 +77,12 @@ public class ui_spin_loseview_box : MonoBehaviour
         GetComponent<Image>().DOFade(0f, 0.35f)
             .SetEase(Ease.Linear);
 
-        ref_loseview_text_box.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, 1600, 0), 0.75f)
+        ref_loseview_text_box.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, 1600, 0), 0.75f).SetLink(gameObject)
             .SetEase(Ease.InSine);
 
-        ref_loseview_card.GetComponent<Image>().DOFade(0f, 0.10f)
+        ref_loseview_card.GetComponent<Image>().DOFade(0f, 0.10f).SetLink(gameObject)
             .SetEase(Ease.Linear);
-        ref_loseview_card.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, -1600f, 0), 0.15f)
+        ref_loseview_card.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, -1600f, 0), 0.15f).SetLink(gameObject)
             .SetEase(Ease.Linear)
             .OnComplete(() =>
             {

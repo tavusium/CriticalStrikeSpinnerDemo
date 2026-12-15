@@ -25,10 +25,15 @@ public class ui_menu_minigame_button : MonoBehaviour
 
     }
 
-    private void Awake()
+    private void OnEnable()
     {
         ref_minigame_start_button = GetComponent<Button>();
         ref_minigame_start_button.onClick.AddListener(OnClickStartButton);
+    }
+
+    private void OnDisable()
+    {
+        ref_minigame_start_button.onClick.RemoveListener(OnClickStartButton);
     }
 
 

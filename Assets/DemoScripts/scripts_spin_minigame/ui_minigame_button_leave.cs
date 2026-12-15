@@ -20,9 +20,15 @@ public class ui_minigame_button_leave : MonoBehaviour
     }
 
 
-    private void Start()
+
+    private void OnEnable()
     {
         ref_leave_button.onClick.AddListener(OnClickLeaveButton);
+    }
+
+    private void OnDisable()
+    {
+        ref_leave_button.onClick.RemoveListener(OnClickLeaveButton);
     }
 
     private void OnClickLeaveButton()

@@ -20,7 +20,8 @@ public class ui_comp_reward_entry : MonoBehaviour
         DOVirtual.Int(0, amount, 1f,
         value => amount_text.text = value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))
         .SetEase(Ease.InOutSine)
-        .SetDelay(1f);
+        .SetDelay(1f)
+        .SetLink(gameObject);
 
         amount_value = amount;
 
@@ -31,7 +32,8 @@ public class ui_comp_reward_entry : MonoBehaviour
         DOVirtual.Int(amount_value, new_amount, 1f,
         value => amount_text.text = value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))
         .SetEase(Ease.InOutSine)
-        .SetDelay(1f);
+        .SetDelay(1f)
+        .SetLink(gameObject);
 
         amount_value = new_amount;
     }

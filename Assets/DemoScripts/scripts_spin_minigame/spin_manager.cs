@@ -91,10 +91,15 @@ public class Spin_Manager : MonoBehaviour
 
     }
 
-    private void Awake()
+    private void OnEnable()
     {
         ref_spin_button.onClick.AddListener(SpinWheel);
         ref_ui_reward_fly_effect = GetComponent<ui_reward_fly_effect>();
+    }
+
+    private void OnDisable()
+    {
+        ref_spin_button.onClick.RemoveListener(SpinWheel);
     }
 
 
@@ -124,7 +129,7 @@ public class Spin_Manager : MonoBehaviour
         }
 
 
-        ref_wheel_collection.transform.DOLocalRotate(new Vector3(0, 180f, 0), 0.5f, RotateMode.FastBeyond360)
+        ref_wheel_collection.transform.DOLocalRotate(new Vector3(0, 180f, 0), 0.5f, RotateMode.FastBeyond360).SetLink(gameObject)
         .SetRelative()
         .SetEase(Ease.InSine)
         .OnComplete(() =>
@@ -137,7 +142,7 @@ public class Spin_Manager : MonoBehaviour
             ref_wheel_barrel_component.ReconstructBarrel(rewards);
 
 
-            ref_wheel_collection.transform.DOLocalRotate(new Vector3(0, 180f, 0), 0.5f, RotateMode.FastBeyond360)
+            ref_wheel_collection.transform.DOLocalRotate(new Vector3(0, 180f, 0), 0.5f, RotateMode.FastBeyond360).SetLink(gameObject)
             .SetRelative()
             .SetEase(Ease.OutSine)
             .OnComplete(() =>
@@ -172,8 +177,8 @@ public class Spin_Manager : MonoBehaviour
         ref_audio_source.PlayOneShot(sfx_barrel_spin);
 
         // Animate the wheel spinning with a shake effect
-        ref_wheel_barrel.transform.DOShakeScale(1f, 0.025f, 10, 90, false);
-        ref_wheel_barrel.transform.DORotate(new Vector3(0, 0, spin_angle), spin_duration, RotateMode.FastBeyond360)
+        ref_wheel_barrel.transform.DOShakeScale(1f, 0.025f, 10, 90, false).SetLink(gameObject);
+        ref_wheel_barrel.transform.DORotate(new Vector3(0, 0, spin_angle), spin_duration, RotateMode.FastBeyond360).SetLink(gameObject)
         .SetRelative(true)
         .SetEase(Ease.OutSine)
         .OnComplete(() =>
@@ -188,7 +193,7 @@ public class Spin_Manager : MonoBehaviour
             DOVirtual.DelayedCall(0.15f, () =>
             {
                 ProcessSpinRoundOutcome(landed_award);
-            });
+            }).SetLink(gameObject);
 
         });
 
@@ -240,14 +245,15 @@ public class Spin_Manager : MonoBehaviour
                 }
 
 
-            });
+
+            }).SetLink(gameObject);
 
             DOVirtual.DelayedCall(1.75f, () =>
             {
                 ref_spin_minigame_manager.IncreaseSpinRound();
                 UpdateLeaveButtonState();
                 EnableSpinButton();
-            });
+            }).SetLink(gameObject);
 
 
 
@@ -305,7 +311,7 @@ public class Spin_Manager : MonoBehaviour
 
         ref_ui_rewards_leave_button.interactable = shouldEnable;
         ref_ui_rewards_leave_button.image.DOFade(
-            shouldEnable ? 1f : 0.5f, 0.2f);
+            shouldEnable ? 1f : 0.5f, 0.2f).SetLink(gameObject);
     }
 
 
@@ -314,13 +320,13 @@ public class Spin_Manager : MonoBehaviour
     public void DisableSpinButton()
     {
         ref_spin_button.interactable = false;
-        ref_spin_button.image.DOFade(0.5f, 0.2f);
+        ref_spin_button.image.DOFade(0.5f, 0.2f).SetLink(gameObject);
     }
 
     public void EnableSpinButton()
     {
         ref_spin_button.interactable = true;
-        ref_spin_button.image.DOFade(1f, 0.2f);
+        ref_spin_button.image.DOFade(1f, 0.2f).SetLink(gameObject);
     }
 
 }

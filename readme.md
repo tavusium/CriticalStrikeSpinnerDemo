@@ -45,4 +45,10 @@
     Bomb count and List integrity is checked in OnValidate of spin_minigame_manager.cs
     Since I'm forbidden to use Debug logs, and otherwise is not stated, the check does not do anything.
 
+
+
+• (7. Tie every tween to its owner with SetLink/Kill and pair every AddListener with RemoveListener.)
+    Every Tween is Linked to its owner.
+    Every AddListener has its RemoveListener, project-wide.
+
     

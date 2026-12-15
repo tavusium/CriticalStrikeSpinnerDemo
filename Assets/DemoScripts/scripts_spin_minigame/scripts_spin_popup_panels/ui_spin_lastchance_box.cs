@@ -17,11 +17,16 @@ public class ui_spin_lastchance_box : MonoBehaviour
     }
 
 
-
-    private void Awake()
+    private void OnEnable()
     {
         ref_button_lastchance_lose.onClick.AddListener(OnLoseClicked);
         ref_button_lastchance_goback.onClick.AddListener(OnGoBackClicked);
+    }
+
+    private void OnDisable()
+    {
+        ref_button_lastchance_lose.onClick.RemoveListener(OnLoseClicked);
+        ref_button_lastchance_goback.onClick.RemoveListener(OnGoBackClicked);
     }
 
     private void OnLoseClicked()

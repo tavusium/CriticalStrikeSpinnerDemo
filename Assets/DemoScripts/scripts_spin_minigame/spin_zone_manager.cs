@@ -37,11 +37,11 @@ public class spin_zone_manager : MonoBehaviour
 
         DOTween.To(() => int.Parse(ref_safe_zone_value.text),
             x => ref_safe_zone_value.text = x.ToString(),
-            next_safe_round, 3f);
+            next_safe_round, 3f).SetLink(gameObject);
 
         DOTween.To(() => int.Parse(ref_super_zone_value.text),
             x => ref_super_zone_value.text = x.ToString(),
-            next_super_round, 3f);
+            next_super_round, 3f).SetLink(gameObject);
 
     }
 

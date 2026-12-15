@@ -106,10 +106,11 @@ public class spin_counter_manager : MonoBehaviour
                 // Move the ingoing item image.
                 rect_item_image.DOAnchorPosX(rect_item_image.anchoredPosition.x - 140f, ingoing_duration)
                 .SetEase(Ease.OutSine)
-                .SetDelay(ingoing_delay);
+                .SetDelay(ingoing_delay)
+                .SetLink(gameObject);
 
                 // Move the ingoing item text. Process is divided into two parts to allow for a slight delay before the second movement, creating a more dynamic effect.
-                rect_item_text.DOAnchorPosX(rect_item_text.anchoredPosition.x - 70f, ingoing_duration / 2f)
+                rect_item_text.DOAnchorPosX(rect_item_text.anchoredPosition.x - 70f, ingoing_duration / 2f).SetLink(gameObject)
                 .OnComplete(() =>
                 {
                     rect_item_text.DOAnchorPosX(rect_item_text.anchoredPosition.x - 70f, ingoing_duration / 2f)
@@ -118,7 +119,7 @@ public class spin_counter_manager : MonoBehaviour
                 });
 
                 // Fade out the ingoing item text.
-                child_text.GetComponent<TMP_Text>().DOFade(0f, 0.1f)
+                child_text.GetComponent<TMP_Text>().DOFade(0f, 0.1f).SetLink(gameObject)
                 .OnComplete(() =>
                 {
                     // After fading out, change the color of the ingoing item text to the new indicated color.
@@ -128,7 +129,7 @@ public class spin_counter_manager : MonoBehaviour
                 });
 
                 // Unfade the ingoing item text.
-                child_text.GetComponent<TMP_Text>().DOFade(1f, 0.3f).SetDelay(ingoing_text_unfade_delay)
+                child_text.GetComponent<TMP_Text>().DOFade(1f, 0.3f).SetDelay(ingoing_text_unfade_delay).SetLink(gameObject)
                 .OnComplete(() =>
                 {
                     // Play the audio clip after the ingoing item text has fully unfaded.    
@@ -143,29 +144,31 @@ public class spin_counter_manager : MonoBehaviour
             {
                 // Move the outgoing item image.
                 rect_item_image.DOAnchorPosX(rect_item_image.anchoredPosition.x - 140f, outgoing_duration)
+                .SetLink(gameObject)
                 .SetEase(Ease.Linear)
                 .SetDelay(outgoing_delay);
 
                 // Move the outgoing item text.
                 rect_item_text.DOAnchorPosX(rect_item_text.anchoredPosition.x - 140f, 0.8f)
+                .SetLink(gameObject)
                 .SetEase(Ease.OutSine)
                 .SetDelay(outgoing_delay);
 
                 // Fade out the outgoing item text and then change its color to the new indicated color.
-                child_text.GetComponent<TMP_Text>().DOFade(0f, 0.2f)
+                child_text.GetComponent<TMP_Text>().DOFade(0f, 0.2f).SetLink(gameObject)
                 .OnComplete(() =>
                 {
                     child_text.GetComponent<TMP_Text>().color = new Color(0.9f, 0.9f, 0.9f, 0);
                 });
 
                 // Unfade the outgoing item text.
-                child_text.GetComponent<TMP_Text>().DOFade(1f, 0.3f).SetDelay(outgoing_text_unfade_delay);
+                child_text.GetComponent<TMP_Text>().DOFade(1f, 0.3f).SetDelay(outgoing_text_unfade_delay).SetLink(gameObject);
             }
             else // Others
             {
-                rect_item_image.DOAnchorPosX(rect_item_image.anchoredPosition.x - 120f, 0.8f)
+                rect_item_image.DOAnchorPosX(rect_item_image.anchoredPosition.x - 120f, 0.8f).SetLink(gameObject)
                 .SetEase(Ease.OutSine);
-                rect_item_text.DOAnchorPosX(rect_item_text.anchoredPosition.x - 120f, 0.8f)
+                rect_item_text.DOAnchorPosX(rect_item_text.anchoredPosition.x - 120f, 0.8f).SetLink(gameObject)
                 .SetEase(Ease.OutSine);
             }
 

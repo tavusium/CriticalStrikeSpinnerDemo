@@ -45,7 +45,8 @@ public class player_currency_manager : MonoBehaviour
 
         DOVirtual.Int(player_currency_cash, new_cash_amount, 1f,
         value => ref_player_cash_text.text = value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))
-        .SetEase(Ease.InOutSine);
+        .SetEase(Ease.InOutSine)
+        .SetLink(gameObject);
 
         player_currency_cash = new_cash_amount;
 
@@ -57,7 +58,8 @@ public class player_currency_manager : MonoBehaviour
 
         DOVirtual.Int(player_currency_gold, new_gold_amount, 1f,
         value => ref_player_golds_text.text = value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))
-        .SetEase(Ease.InOutSine);
+        .SetEase(Ease.InOutSine)
+        .SetLink(gameObject);
 
         player_currency_gold = new_gold_amount;
     }
