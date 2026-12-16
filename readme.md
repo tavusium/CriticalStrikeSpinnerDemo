@@ -45,6 +45,9 @@
     Bomb count and List integrity is checked in OnValidate of spin_minigame_manager.cs
     Since I'm forbidden to use Debug logs, and otherwise is not stated, the check does not do anything.
 
+• (6. Split the two bidirectionally coupled god managers into rules, presentation and economy linked by a type-safe event bus.)
+
+    Managers now split into Economy and Presentation via SpinEvents class, utilizing action-event-subsciptions
 
 
 • (7. Tie every tween to its owner with SetLink/Kill and pair every AddListener with RemoveListener.)

@@ -2,6 +2,14 @@
 using System;
 using UnityEngine;
 
+public enum SpinUiSound
+{
+    Revive,
+    GiveUp,
+    Leave,
+    GoBack,
+    LastChancePanel
+}
 
 public readonly struct SpinRewardCollectionResult
 {
@@ -20,10 +28,6 @@ public readonly struct SpinRewardCollectionResult
     }
 }
 
-
-
-
-
 public static class SpinEvents
 {
     // Zone changes
@@ -36,6 +40,7 @@ public static class SpinEvents
     // Reward presentation
     public static event Action<RewardEntry, RectTransform> RewardPresentationRequested;
     public static event Action RewardPresentationCompleted;
+    public static event Action<RectTransform> RewardEntryReady;
 
     // Spin button
     public static event Action<bool> SpinButtonAvailabilityChanged;
@@ -43,15 +48,21 @@ public static class SpinEvents
     // Economy
     public static event Action<RewardEntry> RewardCollectionRequested;
     public static event Action<SpinRewardCollectionResult> RewardCollected;
-
     public static event Action RewardsClaimRequested;
     public static event Action EconomyResetRequested;
-
     public static event Action RevivePurchaseRequested;
     public static event Action<bool> RevivePurchaseCompleted;
-
     public static event Func<int> ReviveCostRequested;
 
+    // UI presentation
+    public static event Action<SpinUiSound> UiSoundRequested;
+    public static event Action LoseViewRequested;
+    public static event Action GiveUpPopupRequested;
+    public static event Action LeavePopupRequested;
+    public static event Action LeavePopupClosed;
+    public static event Action LastChancePopupClosed;
+    public static event Action MinigameStarted;
+    public static event Action MinigameExited;
 
     public static void RaiseZoneChanged(
         SpinWheelZoneType zoneType,
@@ -83,11 +94,15 @@ public static class SpinEvents
         RewardPresentationCompleted?.Invoke();
     }
 
+    public static void RaiseRewardEntryReady(RectTransform target)
+    {
+        RewardEntryReady?.Invoke(target);
+    }
+
     public static void RaiseSpinButtonAvailabilityChanged(bool available)
     {
         SpinButtonAvailabilityChanged?.Invoke(available);
     }
-
 
     // Economy
     public static void RaiseRewardCollectionRequested(RewardEntry reward)
@@ -125,6 +140,44 @@ public static class SpinEvents
         return ReviveCostRequested?.Invoke() ?? 0;
     }
 
+    // UI presentation
+    public static void RaiseUiSoundRequested(SpinUiSound sound)
+    {
+        UiSoundRequested?.Invoke(sound);
+    }
 
+    public static void RaiseLoseViewRequested()
+    {
+        LoseViewRequested?.Invoke();
+    }
 
+    public static void RaiseGiveUpPopupRequested()
+    {
+        GiveUpPopupRequested?.Invoke();
+    }
+
+    public static void RaiseLeavePopupRequested()
+    {
+        LeavePopupRequested?.Invoke();
+    }
+
+    public static void RaiseLeavePopupClosed()
+    {
+        LeavePopupClosed?.Invoke();
+    }
+
+    public static void RaiseLastChancePopupClosed()
+    {
+        LastChancePopupClosed?.Invoke();
+    }
+
+    public static void RaiseMinigameStarted()
+    {
+        MinigameStarted?.Invoke();
+    }
+
+    public static void RaiseMinigameExited()
+    {
+        MinigameExited?.Invoke();
+    }
 }

@@ -427,7 +427,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 201fa8cafeb253f448a7e13a76fe56bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spin_Manager
-  ref_spin_minigame_manager: {fileID: 607264644}
   spin_duration: 2.2
   wheel_sprites: {fileID: 11400000, guid: 229130fe4051bdc4fbb47dcb03e40add, type: 2}
   ref_audio_source: {fileID: 962482127}
@@ -2908,6 +2907,8 @@ GameObject:
   m_Component:
   - component: {fileID: 607264645}
   - component: {fileID: 607264644}
+  - component: {fileID: 607264646}
+  - component: {fileID: 607264647}
   m_Layer: 0
   m_Name: spin_minigame_manager
   m_TagString: Untagged
@@ -2927,29 +2928,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c43889c23308358458e6a3b87f51558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::spin_minigame_manager
-  ref_content_panel: {fileID: 1758484061}
   ref_loseview_popup: {fileID: 1214425844}
   ref_lastchance_popup: {fileID: 1763877964}
   ref_leave_popup: {fileID: 1726364755}
   ref_ui_minigame: {fileID: 1340194603}
-  ref_spin_manager: {fileID: 189307396}
-  ref_player_currency_manager: {fileID: 411604274}
   ref_spin_zone_manager: {fileID: 707461029}
   ref_spin_counter_manager: {fileID: 2033879065}
   ref_ui_mainscreen_manager: {fileID: 2016827774}
-  prefab_content_entry: {fileID: 6919841950693711066, guid: bedc48d2252318b43b5a496c88463aa0, type: 3}
   bronze_wheel_rewards: {fileID: 11400000, guid: c0612ddf168b9da4696ee29bb54dc6ce, type: 2}
   silver_wheel_rewards: {fileID: 11400000, guid: c3ac67dccafbdfe4090e7da9b1b11f4c, type: 2}
   gold_wheel_rewards: {fileID: 11400000, guid: 226ae57c197d9a749b2a6392d830ba43, type: 2}
-  base_revive_cost: 25
-  revive_cost_multiplier: 2
   ref_audio_source: {fileID: 962482127}
   sfx_revive: {fileID: 8300000, guid: 0989c95653115c942a1b2223b91e120c, type: 3}
   sfx_giveup: {fileID: 8300000, guid: d8f81587ddba8d44db672ba1a16a3860, type: 3}
   sfx_leave: {fileID: 8300000, guid: 62773b0444e0efa4c82cca84c05c4315, type: 3}
   sfx_goback: {fileID: 8300000, guid: 62773b0444e0efa4c82cca84c05c4315, type: 3}
   sfx_lastchance_panel: {fileID: 8300000, guid: e43e39b15dbfb8449ab0df9321362ccc, type: 3}
-  current_rewards: {fileID: 0}
 --- !u!4 &607264645
 Transform:
   m_ObjectHideFlags: 0
@@ -2965,6 +2959,46 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &607264646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607264643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f952b207212974b4db3f669c0fb1867b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::spin_economy_manager
+  ref_player_currency_manager: {fileID: 411604274}
+  base_revive_cost: 25
+  revive_cost_multiplier: 2
+--- !u!114 &607264647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607264643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1d0462e90bb56d4e8993dda72d30ad5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::spin_reward_presentation_manager
+  ref_content_panel: {fileID: 1758484061}
+  ref_loseview_popup: {fileID: 1214425844}
+  ref_lastchance_popup: {fileID: 1763877964}
+  ref_leave_popup: {fileID: 1726364755}
+  ref_ui_minigame: {fileID: 1340194603}
+  ref_ui_mainscreen_manager: {fileID: 2016827774}
+  prefab_content_entry: {fileID: 6919841950693711066, guid: bedc48d2252318b43b5a496c88463aa0, type: 3}
+  ref_audio_source: {fileID: 962482127}
+  sfx_revive: {fileID: 8300000, guid: 0989c95653115c942a1b2223b91e120c, type: 3}
+  sfx_giveup: {fileID: 8300000, guid: d8f81587ddba8d44db672ba1a16a3860, type: 3}
+  sfx_leave: {fileID: 8300000, guid: 62773b0444e0efa4c82cca84c05c4315, type: 3}
+  sfx_goback: {fileID: 8300000, guid: 62773b0444e0efa4c82cca84c05c4315, type: 3}
+  sfx_lastchance_panel: {fileID: 8300000, guid: e43e39b15dbfb8449ab0df9321362ccc, type: 3}
 --- !u!1 &624764292
 GameObject:
   m_ObjectHideFlags: 0

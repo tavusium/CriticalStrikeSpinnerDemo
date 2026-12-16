@@ -5,21 +5,10 @@ using UnityEngine.UI;
 
 public class spin_minigame_manager : MonoBehaviour
 {
-    [Header("UI References")]
-    [SerializeField] private GameObject ref_content_panel;
-    [SerializeField] private GameObject ref_loseview_popup;
-    [SerializeField] private GameObject ref_lastchance_popup;
-    [SerializeField] private GameObject ref_leave_popup;
-    [SerializeField] private GameObject ref_ui_minigame;
 
     [Header("External Managers")]
     [SerializeField] private spin_zone_manager ref_spin_zone_manager;
     [SerializeField] private spin_counter_manager ref_spin_counter_manager;
-    [SerializeField] private UI_mainscreen_manager ref_ui_mainscreen_manager;
-
-    [Header("Prefab References")]
-    [SerializeField] private ui_comp_reward_entry prefab_content_entry;
-
 
     [Header("Reward Lists")]
     [SerializeField] private spin_wheel_zone_reward_list bronze_wheel_rewards;
@@ -27,21 +16,6 @@ public class spin_minigame_manager : MonoBehaviour
     [SerializeField] private spin_wheel_zone_reward_list silver_wheel_rewards;
 
     [SerializeField] private spin_wheel_zone_reward_list gold_wheel_rewards;
-
-
-    [Header("Audio")]
-    [SerializeField] private AudioSource ref_audio_source;
-
-    [SerializeField] private AudioClip sfx_revive;
-    [SerializeField] private AudioClip sfx_giveup;
-    [SerializeField] private AudioClip sfx_leave;
-    [SerializeField] private AudioClip sfx_goback;
-    [SerializeField] private AudioClip sfx_lastchance_panel;
-
-
-
-
-
 
 
 
@@ -58,33 +32,26 @@ public class spin_minigame_manager : MonoBehaviour
 
     private void OnValidate()
     {
-        if (ref_audio_source == null)
-            ref_audio_source = GameObject.Find("audiosource_sfx").GetComponent<AudioSource>();
-
-
         if (ValidateRewardList(bronze_wheel_rewards) == false)
         {
             // Risk Zone rewards must have exactly 8 items, with one bomb.
-            // Something is wrong with the bronze_wheel_rewards list. Please check the inspector.
+            // If this block runs, something is wrong with the bronze_wheel_rewards list. Please check the inspector.
 
         }
-
     }
 
     private void OnEnable()
     {
         SpinEvents.SpinLanded += HandleSpinLanded;
         SpinEvents.RewardPresentationCompleted += HandleRewardPresentationCompleted;
-        SpinEvents.RewardCollected += HandleRewardCollected;
-        SpinEvents.RevivePurchaseCompleted += HandleRevivePurchaseCompleted;
+        SpinEvents.RewardEntryReady += HandleRewardEntryReady;
     }
 
     private void OnDisable()
     {
         SpinEvents.SpinLanded -= HandleSpinLanded;
         SpinEvents.RewardPresentationCompleted -= HandleRewardPresentationCompleted;
-        SpinEvents.RewardCollected -= HandleRewardCollected;
-        SpinEvents.RevivePurchaseCompleted -= HandleRevivePurchaseCompleted;
+        SpinEvents.RewardEntryReady -= HandleRewardEntryReady;
     }
 
 
@@ -93,10 +60,6 @@ public class spin_minigame_manager : MonoBehaviour
     {
         current_rewards = bronze_wheel_rewards; // Default to bronze awards
 
-        ref_loseview_popup.SetActive(false);
-        ref_lastchance_popup.SetActive(false);
-        ref_leave_popup.SetActive(false);
-        ref_ui_minigame.SetActive(false);
         ref_spin_counter_manager.ResetSpinCounter(safe_per_rounds, super_per_rounds);
     }
 
@@ -119,47 +82,18 @@ public class spin_minigame_manager : MonoBehaviour
             return;
         }
 
-        pendingPresentationReward = landedReward;
+        pendingPresentationReward = ScaledReward(landedReward);
 
         SpinEvents.RaiseRewardCollectionRequested(
         ScaledReward(landedReward)
     );
     }
 
-    private void HandleRewardCollected(SpinRewardCollectionResult result)
+    private void HandleRewardEntryReady(RectTransform target)
     {
-        ui_comp_reward_entry entry;
-
-        if (result.is_new)
-        {
-            entry = Instantiate(
-                prefab_content_entry,
-                ref_content_panel.transform
-            );
-
-            entry.Setup(
-                result.reward.item_data,
-                result.reward.amount
-            );
-
-            LayoutRebuilder.ForceRebuildLayoutImmediate(
-                ref_content_panel.GetComponent<RectTransform>()
-            );
-        }
-        else
-        {
-            entry = ref_content_panel.transform
-                .GetChild(result.index)
-                .GetComponent<ui_comp_reward_entry>();
-
-            entry.UpdateAmount(result.reward.amount);
-        }
-
-        // Presentation receives the original, unscaled reward,
-        // preserving the previous fly-effect behavior.
         SpinEvents.RaiseRewardPresentationRequested(
             pendingPresentationReward,
-            entry.GetComponent<RectTransform>()
+            target
         );
     }
 
@@ -169,6 +103,8 @@ public class spin_minigame_manager : MonoBehaviour
 
         SpinEvents.RaiseSpinButtonAvailabilityChanged(true);
     }
+
+
 
 
 
@@ -240,7 +176,7 @@ public class spin_minigame_manager : MonoBehaviour
     public void TriggerLose()
     {
         // We can add additional logic for losing, such as showing a UI panel or deducting currency.
-        ref_loseview_popup.GetComponent<ui_spin_loseview_box>().ShowLoseView();
+        SpinEvents.RaiseLoseViewRequested();
     }
 
 
@@ -278,28 +214,11 @@ public class spin_minigame_manager : MonoBehaviour
         SpinEvents.RaiseRevivePurchaseRequested();
     }
 
-    private void HandleRevivePurchaseCompleted(bool success)
-    {
-        if (!success)
-        {
-            // TODO: Show insufficient currency message.
-            return;
-        }
-
-        ref_loseview_popup
-            .GetComponent<ui_spin_loseview_box>()
-            .AnimateHide();
-
-        ref_audio_source.PlayOneShot(sfx_revive, 1f);
-
-        SpinEvents.RaiseSpinButtonAvailabilityChanged(true);
-    }
-
 
     public void HandleGiveUp()
     {
-        ref_audio_source.PlayOneShot(sfx_lastchance_panel, 1f);
-        ref_lastchance_popup.SetActive(true);
+        SpinEvents.RaiseUiSoundRequested(SpinUiSound.LastChancePanel);
+        SpinEvents.RaiseGiveUpPopupRequested();
     }
 
     public void HandleLastChanceGiveUp()
@@ -307,36 +226,35 @@ public class spin_minigame_manager : MonoBehaviour
         // Exit the minigame.
 
         // Lose effects can be handled here if needed.
-        ref_audio_source.PlayOneShot(sfx_giveup, 1f);
+        SpinEvents.RaiseUiSoundRequested(SpinUiSound.GiveUp);
         ExitMinigame();
     }
 
     public void HandleLeaveButton()
     {
-        ref_audio_source.PlayOneShot(sfx_leave, 1f);
-        ref_leave_popup.SetActive(true);
+        SpinEvents.RaiseUiSoundRequested(SpinUiSound.Leave);
+        SpinEvents.RaiseLeavePopupRequested();
     }
 
     public void HandleLeaveGoBack()
     {
-        ref_audio_source.PlayOneShot(sfx_goback, 1f);
-        ref_leave_popup.SetActive(false);
+        SpinEvents.RaiseUiSoundRequested(SpinUiSound.GoBack);
+        SpinEvents.RaiseLeavePopupClosed();
     }
 
     public void HandleLastChanceGoBack()
     {
-        ref_audio_source.PlayOneShot(sfx_goback, 1f);
-        ref_lastchance_popup.SetActive(false);
+        SpinEvents.RaiseUiSoundRequested(SpinUiSound.GoBack);
+        SpinEvents.RaiseLastChancePopupClosed();
     }
 
-    public void HandleClaimRewardsAndExit() // Leave button used.
+    public void HandleClaimRewardsAndExit()
     {
-        // Here we handle the logic for claiming the rewards.
         SpinEvents.RaiseRewardsClaimRequested();
 
-        ref_audio_source.PlayOneShot(sfx_leave, 1f);
-        ExitMinigame();
+        SpinEvents.RaiseUiSoundRequested(SpinUiSound.Leave);
 
+        ExitMinigame();
     }
 
     // Exit and Start Methods can be optimized. But causes no issues for now. So we can leave it as is.
@@ -345,16 +263,9 @@ public class spin_minigame_manager : MonoBehaviour
     {
         // Clear the collected items and reset the UI
         SpinEvents.RaiseEconomyResetRequested();
-        foreach (Transform child in ref_content_panel.transform)
-        {
-            Destroy(child.gameObject);
-        }
-        ref_ui_minigame.SetActive(false); // Hide the minigame UI
-        ref_loseview_popup.SetActive(false); // Hide the loseview popup
-        ref_lastchance_popup.SetActive(false); // Hide the lastchance popup
-        ref_leave_popup.SetActive(false); // Hide the leave popup
+        SpinEvents.RaiseMinigameExited();
+
         ref_spin_counter_manager.ResetSpinCounter(safe_per_rounds, super_per_rounds);
-        ref_ui_mainscreen_manager.ShowMainScreen(); // Show the main screen UI
 
 
         // If the last played round is silver or gold, when the player 
@@ -374,16 +285,11 @@ public class spin_minigame_manager : MonoBehaviour
 
         // Clear any previous collected items and UI entries. NOT ACTUALLY NECESSARY
         SpinEvents.RaiseEconomyResetRequested();
-        foreach (Transform child in ref_content_panel.transform)
-        {
-            Destroy(child.gameObject);
-        }
+        SpinEvents.RaiseMinigameStarted();
 
         ref_spin_zone_manager.UpdateZoneBoxes(SpinWheelZoneType.RiskZone, 0, safe_per_rounds, super_per_rounds);
-        ref_ui_minigame.SetActive(true);
         SetZone(SpinWheelZoneType.RiskZone, true);
         SpinEvents.RaiseSpinButtonAvailabilityChanged(true);
-        ref_ui_mainscreen_manager.HideMainScreen(); // Hide the main screen UI
         ref_spin_counter_manager.ResetSpinCounter(safe_per_rounds, super_per_rounds);
 
     }
