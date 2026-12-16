@@ -28,6 +28,10 @@ public class SpinMinigameManager : MonoBehaviour
     private int _safePerRounds = 3; // Every 5 rounds, the player enters a safe zone
     private int _superPerRounds = 9; // Every 30 rounds, the player enters a super zone
 
+    private const float _reward_scaling_divisor = 2.2f; // This is used to scale the rewards based on the current spin round.
+    private const int _expectedRewardListLength = 8; // Each zone should have exactly 8 rewards, including one bomb.
+    private const int _expectedBombCount = 1; // Each zone should have exactly one bomb.
+
     private RewardEntry _pendingPresentationReward;
 
 
@@ -194,7 +198,7 @@ public class SpinMinigameManager : MonoBehaviour
         return new RewardEntry
         {
             item_data = _reward.item_data,
-            amount = Mathf.Max(1, Mathf.FloorToInt(_reward.amount * _currentSpinRound / 2.2f)) // Scale the reward based on the current spin round.
+            amount = Mathf.Max(1, Mathf.FloorToInt(_reward.amount * _currentSpinRound / _reward_scaling_divisor)) // Scale the reward based on the current spin round.
         };
     }
 
@@ -303,7 +307,7 @@ public class SpinMinigameManager : MonoBehaviour
 
     bool ValidateRewardList(spin_wheel_zone_reward_list _rewardList)
     {
-        if (_rewardList.reward_list.Length != 8)
+        if (_rewardList.reward_list.Length != _expectedRewardListLength)
         {
             return false;
         }
@@ -323,7 +327,7 @@ public class SpinMinigameManager : MonoBehaviour
 
         }
 
-        if (_bombCount != 1)
+        if (_bombCount != _expectedBombCount)
         {
             return false;
         }

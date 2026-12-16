@@ -48,6 +48,7 @@
 • (6. Split the two bidirectionally coupled god managers into rules, presentation and economy linked by a type-safe event bus.)
 
     Managers now split into Economy and Presentation via SpinEvents class, utilizing action-event-subsciptions
+    ~Took a lot of time..~
 
 
 • (7. Tie every tween to its owner with SetLink/Kill and pair every AddListener with RemoveListener.)
@@ -59,3 +60,12 @@
     After the zone 13, left-most side counter content becomes invisible, hence destroy.
     ~cant believe i forgot to do this before~
 
+• (9. Apply code standards: namespaces, PascalCase types, _camelCase privates, constants for magic numbers, no Debug.Log or commented-out code.)
+    Tried applying these as much as all the places i find required.
+
+• (10. Add a README, feature branch, tagged GitHub Release instead of committed APK, and 20:9/16:9/4:3 screenshots.)
+    This is the readme file, i'm not sure what you want me to state here.
+    I have this revision_1 branch now, branched from the previous assignment.
+    A new release will be available.
+    I've not changed any gameplay or UI features, so old screenshots and gameplay video are still relevant, can be 
+    found in the drive.

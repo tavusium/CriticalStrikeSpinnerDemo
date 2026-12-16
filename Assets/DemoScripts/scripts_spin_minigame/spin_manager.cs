@@ -9,7 +9,7 @@ public class SpinManager : MonoBehaviour
 {
     [Header("Spin Settings")]
     [FormerlySerializedAs("spin_duration")]
-    [SerializeField] private float _spinDuration = 2.3f;
+    [SerializeField] private const float _spinDuration = 2.3f;
 
     [Header("Appearance")]
     [FormerlySerializedAs("wheel_sprites")]

@@ -8,6 +8,8 @@ public class UIRewardFlyEffect : MonoBehaviour
     [SerializeField] private Image _iconPrefab;
     [SerializeField] private RectTransform _effectLayer;
 
+    private const float _burstDistance = 200f;
+
     public void StartFlyEffect(Sprite sprite, Vector2 start, RectTransform target, int numIcons = 6)
     {
         // TODO: Fine Tune This
@@ -21,7 +23,7 @@ public class UIRewardFlyEffect : MonoBehaviour
             rect.anchoredPosition = start;
             rect.localScale = Vector3.zero;
 
-            Vector2 burst_vector = start + Random.insideUnitCircle * 200f;
+            Vector2 burst_vector = start + Random.insideUnitCircle * _burstDistance;
 
             Sequence seq = DOTween.Sequence();
 
