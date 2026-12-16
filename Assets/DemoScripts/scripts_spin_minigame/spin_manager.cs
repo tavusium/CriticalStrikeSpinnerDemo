@@ -6,7 +6,6 @@ using System.Collections.Generic;
 
 public class Spin_Manager : MonoBehaviour
 {
-    [SerializeField] private spin_minigame_manager ref_spin_minigame_manager;
 
     [Header("Spin Settings")]
     [SerializeField] private float spin_duration = 2.3f;
@@ -94,16 +93,30 @@ public class Spin_Manager : MonoBehaviour
     private void OnEnable()
     {
         ref_spin_button.onClick.AddListener(SpinWheel);
+
+        SpinEvents.ZoneChanged += HandleZoneChanged;
+        SpinEvents.BombLanded += HandleBombLanded;
+        SpinEvents.RewardPresentationRequested += HandleRewardPresentationRequested;
+        SpinEvents.SpinButtonAvailabilityChanged += HandleSpinButtonAvailabilityChanged;
+
         ref_ui_reward_fly_effect = GetComponent<ui_reward_fly_effect>();
     }
 
     private void OnDisable()
     {
         ref_spin_button.onClick.RemoveListener(SpinWheel);
+
+        SpinEvents.ZoneChanged -= HandleZoneChanged;
+        SpinEvents.BombLanded -= HandleBombLanded;
+        SpinEvents.RewardPresentationRequested -= HandleRewardPresentationRequested;
+        SpinEvents.SpinButtonAvailabilityChanged -= HandleSpinButtonAvailabilityChanged;
     }
 
 
-    public void SetZoneType(SpinWheelZoneType zone_type, spin_wheel_zone_reward_list rewards, bool is_silent = false)
+    private void HandleZoneChanged(
+    SpinWheelZoneType zone_type,
+    spin_wheel_zone_reward_list rewards,
+    bool is_silent)
     {
         current_zone_type = zone_type;
 
@@ -186,13 +199,9 @@ public class Spin_Manager : MonoBehaviour
             is_spinning = false;
 
 
-            // Get the landed item based on the landed index and the current awards from the minigame manager
-            RewardEntry landed_award = ref_spin_minigame_manager.current_rewards.reward_list[landed_index];
-
-
             DOVirtual.DelayedCall(0.15f, () =>
             {
-                ProcessSpinRoundOutcome(landed_award);
+                SpinEvents.RaiseSpinLanded(landed_index);
             }).SetLink(gameObject);
 
         });
@@ -201,6 +210,9 @@ public class Spin_Manager : MonoBehaviour
 
     }
 
+
+
+    /*
     private void ProcessSpinRoundOutcome(RewardEntry landed_reward)
     {
 
@@ -266,6 +278,72 @@ public class Spin_Manager : MonoBehaviour
             ref_spin_minigame_manager.TriggerLose();
         }
     }
+
+    */
+
+
+    private void HandleRewardPresentationRequested(
+        RewardEntry landed_reward,
+        RectTransform target)
+    {
+        int num_of_fly_effects =
+            landed_reward.amount < 10 ? landed_reward.amount : 15;
+
+        if (landed_reward.amount == 1 ||
+            landed_reward.item_data.reward_type == SpinRewardType.Gold)
+        {
+            ref_audio_source.PlayOneShot(sfx_outcome_item_valuable, 1f);
+        }
+        else
+        {
+            ref_audio_source.PlayOneShot(sfx_outcome_item, 1f);
+        }
+
+        ref_ui_reward_fly_effect.StartFlyEffect(
+            landed_reward.item_data.item_icon,
+            new Vector2(0, 200),
+            target,
+            num_of_fly_effects
+        );
+
+        android_vibration.Medium();
+
+        DOVirtual.DelayedCall(1f, () =>
+        {
+            if (cash_sfx_id_list.Contains(landed_reward.item_data.reward_type))
+            {
+                ref_audio_source.PlayOneShot(sfx_collect_cash, 1f);
+            }
+            else if (gold_sfx_id_list.Contains(landed_reward.item_data.reward_type))
+            {
+                ref_audio_source.PlayOneShot(sfx_collect_gold, 1f);
+            }
+            else
+            {
+                ref_audio_source.PlayOneShot(sfx_collect_item, 1f);
+            }
+        }).SetLink(gameObject);
+
+        DOVirtual.DelayedCall(1.75f, () =>
+        {
+            SpinEvents.RaiseRewardPresentationCompleted();
+        }).SetLink(gameObject);
+    }
+
+    private void HandleBombLanded()
+    {
+        ref_audio_source.PlayOneShot(sfx_gunshot, 1f);
+        android_vibration.Heavy();
+    }
+
+    private void HandleSpinButtonAvailabilityChanged(bool available)
+    {
+        if (available)
+            EnableSpinButton();
+        else
+            DisableSpinButton();
+    }
+
 
     private void SwitchWheelZoneUI(SpinWheelZoneType zone_type)
     {

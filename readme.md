@@ -28,7 +28,7 @@
     Beauty of the resulting integers can be manipulated easily later as a design choice, if requested. 
     For example, 5454 -> 5450, 68 -> 65, 15213 -> 15200
 
-    Again, Multipliers and the Calculation can be changed and optimized however you like.
+    Again, Initial Reward List, Multipliers and the Calculation can be changed and optimized however you like.
 
 • (4. Pay out or store every collected item on claim, using typed reward/currency definitions instead of "cash"/"gold" strings. )
     SpinRewardType<enum> added.
@@ -56,4 +56,3 @@
     After the zone 13, left-most side counter content becomes invisible, hence destroy.
     ~cant believe i forgot to do this before~
 
-    

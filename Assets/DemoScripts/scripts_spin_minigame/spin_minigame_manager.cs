@@ -13,7 +13,6 @@ public class spin_minigame_manager : MonoBehaviour
     [SerializeField] private GameObject ref_ui_minigame;
 
     [Header("External Managers")]
-    [SerializeField] private Spin_Manager ref_spin_manager;
     [SerializeField] private player_currency_manager ref_player_currency_manager;
     [SerializeField] private spin_zone_manager ref_spin_zone_manager;
     [SerializeField] private spin_counter_manager ref_spin_counter_manager;
@@ -74,9 +73,21 @@ public class spin_minigame_manager : MonoBehaviour
         {
             // Risk Zone rewards must have exactly 8 items, with one bomb.
             // Something is wrong with the bronze_wheel_rewards list. Please check the inspector.
-            
+
         }
 
+    }
+
+    private void OnEnable()
+    {
+        SpinEvents.SpinLanded += HandleSpinLanded;
+        SpinEvents.RewardPresentationCompleted += HandleRewardPresentationCompleted;
+    }
+
+    private void OnDisable()
+    {
+        SpinEvents.SpinLanded -= HandleSpinLanded;
+        SpinEvents.RewardPresentationCompleted -= HandleRewardPresentationCompleted;
     }
 
 
@@ -91,6 +102,42 @@ public class spin_minigame_manager : MonoBehaviour
         ref_ui_minigame.SetActive(false);
         ref_spin_counter_manager.ResetSpinCounter(safe_per_rounds, super_per_rounds);
     }
+
+
+    private void HandleSpinLanded(int landedIndex)
+    {
+        if (current_rewards == null ||
+            landedIndex < 0 ||
+            landedIndex >= current_rewards.reward_list.Length)
+        {
+            Debug.LogError($"Invalid landed index: {landedIndex}");
+            return;
+        }
+
+        RewardEntry landedReward = current_rewards.reward_list[landedIndex];
+
+        if (landedReward.item_data.reward_type == SpinRewardType.Bomb)
+        {
+            SpinEvents.RaiseBombLanded();
+            TriggerLose();
+            return;
+        }
+
+        ui_comp_reward_entry entry = AcquireRewardAtIndex(landedIndex);
+
+        SpinEvents.RaiseRewardPresentationRequested(
+            landedReward,
+            entry.GetComponent<RectTransform>()
+        );
+    }
+
+    private void HandleRewardPresentationCompleted()
+    {
+        IncreaseSpinRound();
+
+        SpinEvents.RaiseSpinButtonAvailabilityChanged(true);
+    }
+
 
 
     public void IncreaseSpinRound() //This is always called after a spin is completed.
@@ -184,7 +231,11 @@ public class spin_minigame_manager : MonoBehaviour
 
         current_zone_type = zone_type;
 
-        ref_spin_manager.SetZoneType(zone_type, ScaledRewardList(current_rewards), forceSet);
+        SpinEvents.RaiseZoneChanged(
+        zone_type,
+        ScaledRewardList(current_rewards),
+        forceSet
+    );
 
     }
 
@@ -239,7 +290,7 @@ public class spin_minigame_manager : MonoBehaviour
 
             ref_audio_source.PlayOneShot(sfx_revive, 1f);
 
-            ref_spin_manager.EnableSpinButton();
+            SpinEvents.RaiseSpinButtonAvailabilityChanged(true);
 
             // Allow the player to continue spinning
         }
@@ -343,7 +394,7 @@ public class spin_minigame_manager : MonoBehaviour
         ref_spin_zone_manager.UpdateZoneBoxes(SpinWheelZoneType.RiskZone, 0, safe_per_rounds, super_per_rounds);
         ref_ui_minigame.SetActive(true);
         SetZone(SpinWheelZoneType.RiskZone, true);
-        ref_spin_manager.EnableSpinButton();
+        SpinEvents.RaiseSpinButtonAvailabilityChanged(true);
         ref_ui_mainscreen_manager.HideMainScreen(); // Hide the main screen UI
         ref_spin_counter_manager.ResetSpinCounter(safe_per_rounds, super_per_rounds);
 
