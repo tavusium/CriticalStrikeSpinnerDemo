@@ -13,7 +13,6 @@ public class spin_minigame_manager : MonoBehaviour
     [SerializeField] private GameObject ref_ui_minigame;
 
     [Header("External Managers")]
-    [SerializeField] private player_currency_manager ref_player_currency_manager;
     [SerializeField] private spin_zone_manager ref_spin_zone_manager;
     [SerializeField] private spin_counter_manager ref_spin_counter_manager;
     [SerializeField] private UI_mainscreen_manager ref_ui_mainscreen_manager;
@@ -29,11 +28,6 @@ public class spin_minigame_manager : MonoBehaviour
 
     [SerializeField] private spin_wheel_zone_reward_list gold_wheel_rewards;
 
-
-    [Header("Minigame Settings")]
-    [SerializeField] private int base_revive_cost = 25;
-
-    [SerializeField] private int revive_cost_multiplier = 2;
 
     [Header("Audio")]
     [SerializeField] private AudioSource ref_audio_source;
@@ -54,13 +48,12 @@ public class spin_minigame_manager : MonoBehaviour
     // Minigame variables
     private SpinWheelZoneType current_zone_type = SpinWheelZoneType.RiskZone;
     private int current_spin_round = 1;
-    public spin_wheel_zone_reward_list current_rewards;
-    private int num_revives = 0;
+    private spin_wheel_zone_reward_list current_rewards;
+
     private int safe_per_rounds = 3; // Every 5 rounds, the player enters a safe zone
     private int super_per_rounds = 9; // Every 30 rounds, the player enters a super zone
 
-    private readonly List<RewardEntry> collected_items = new();
-
+    private RewardEntry pendingPresentationReward;
 
 
     private void OnValidate()
@@ -82,12 +75,16 @@ public class spin_minigame_manager : MonoBehaviour
     {
         SpinEvents.SpinLanded += HandleSpinLanded;
         SpinEvents.RewardPresentationCompleted += HandleRewardPresentationCompleted;
+        SpinEvents.RewardCollected += HandleRewardCollected;
+        SpinEvents.RevivePurchaseCompleted += HandleRevivePurchaseCompleted;
     }
 
     private void OnDisable()
     {
         SpinEvents.SpinLanded -= HandleSpinLanded;
         SpinEvents.RewardPresentationCompleted -= HandleRewardPresentationCompleted;
+        SpinEvents.RewardCollected -= HandleRewardCollected;
+        SpinEvents.RevivePurchaseCompleted -= HandleRevivePurchaseCompleted;
     }
 
 
@@ -110,7 +107,6 @@ public class spin_minigame_manager : MonoBehaviour
             landedIndex < 0 ||
             landedIndex >= current_rewards.reward_list.Length)
         {
-            Debug.LogError($"Invalid landed index: {landedIndex}");
             return;
         }
 
@@ -123,10 +119,46 @@ public class spin_minigame_manager : MonoBehaviour
             return;
         }
 
-        ui_comp_reward_entry entry = AcquireRewardAtIndex(landedIndex);
+        pendingPresentationReward = landedReward;
 
+        SpinEvents.RaiseRewardCollectionRequested(
+        ScaledReward(landedReward)
+    );
+    }
+
+    private void HandleRewardCollected(SpinRewardCollectionResult result)
+    {
+        ui_comp_reward_entry entry;
+
+        if (result.is_new)
+        {
+            entry = Instantiate(
+                prefab_content_entry,
+                ref_content_panel.transform
+            );
+
+            entry.Setup(
+                result.reward.item_data,
+                result.reward.amount
+            );
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(
+                ref_content_panel.GetComponent<RectTransform>()
+            );
+        }
+        else
+        {
+            entry = ref_content_panel.transform
+                .GetChild(result.index)
+                .GetComponent<ui_comp_reward_entry>();
+
+            entry.UpdateAmount(result.reward.amount);
+        }
+
+        // Presentation receives the original, unscaled reward,
+        // preserving the previous fly-effect behavior.
         SpinEvents.RaiseRewardPresentationRequested(
-            landedReward,
+            pendingPresentationReward,
             entry.GetComponent<RectTransform>()
         );
     }
@@ -175,41 +207,7 @@ public class spin_minigame_manager : MonoBehaviour
         SetZone(next_zone_type, true);
     }
 
-    public ui_comp_reward_entry AcquireRewardAtIndex(int index)
-    {
-        RewardEntry reward = ScaledReward(current_rewards.reward_list[index]);
 
-
-        ui_comp_reward_entry entry = null;
-
-        // We should check if the same award already exists in the collected_items list. If it does, we can just increase the amount.
-        int possible_index = collected_items.FindIndex(a => a.item_data.item_id == reward.item_data.item_id); // Returns -1 if not found.
-
-        if (possible_index != -1)
-        {
-            // Item exists at collected_items[index]
-            collected_items[possible_index].amount += reward.amount;
-
-            // Update the UI for that specific entry. Triggers the animation for the amount text !!
-            entry = ref_content_panel.transform.GetChild(possible_index).GetComponent<ui_comp_reward_entry>();
-            entry.UpdateAmount(collected_items[possible_index].amount);
-            return entry;
-        }
-
-        // If the item doesn't exist, we add it to the list and create a new UI entry.
-        collected_items.Add(new RewardEntry { item_data = reward.item_data, amount = reward.amount });
-        entry = Instantiate(prefab_content_entry, ref_content_panel.transform);
-
-        // Setup triggers the animation for the amount text !!
-        entry.Setup(reward.item_data, reward.amount);
-
-
-        LayoutRebuilder.ForceRebuildLayoutImmediate(
-            ref_content_panel.GetComponent<RectTransform>());
-
-
-        return entry.GetComponent<ui_comp_reward_entry>();
-    }
 
     /// <summary>
     /// Sets the period for safe and super rounds.
@@ -248,7 +246,7 @@ public class spin_minigame_manager : MonoBehaviour
 
     public int CalculateReviveCost()
     {
-        return base_revive_cost * (int)Mathf.Pow(revive_cost_multiplier, num_revives);
+        return SpinEvents.RequestReviveCost();
     }
 
     private RewardEntry ScaledReward(RewardEntry reward)
@@ -277,27 +275,24 @@ public class spin_minigame_manager : MonoBehaviour
     // Popup handling methods
     public void HandleReviveWithGold()
     {
-        int player_gold = ref_player_currency_manager.GetPlayerGold();
-        int revive_cost = CalculateReviveCost();
-        if (player_gold >= revive_cost)
+        SpinEvents.RaiseRevivePurchaseRequested();
+    }
+
+    private void HandleRevivePurchaseCompleted(bool success)
+    {
+        if (!success)
         {
-            ref_player_currency_manager.UpdatePlayerGold(player_gold - revive_cost);
-
-            num_revives++;
-
-
-            ref_loseview_popup.GetComponent<ui_spin_loseview_box>().AnimateHide();
-
-            ref_audio_source.PlayOneShot(sfx_revive, 1f);
-
-            SpinEvents.RaiseSpinButtonAvailabilityChanged(true);
-
-            // Allow the player to continue spinning
+            // TODO: Show insufficient currency message.
+            return;
         }
-        else
-        {
-            // TODO: show a message to the player indicating they don't have enough currency.
-        }
+
+        ref_loseview_popup
+            .GetComponent<ui_spin_loseview_box>()
+            .AnimateHide();
+
+        ref_audio_source.PlayOneShot(sfx_revive, 1f);
+
+        SpinEvents.RaiseSpinButtonAvailabilityChanged(true);
     }
 
 
@@ -337,13 +332,7 @@ public class spin_minigame_manager : MonoBehaviour
     public void HandleClaimRewardsAndExit() // Leave button used.
     {
         // Here we handle the logic for claiming the rewards.
-        foreach (RewardEntry item in collected_items)
-        {
-
-            ref_player_currency_manager.AddToPlayerInventory(item.item_data.reward_type, item.amount);
-
-
-        }
+        SpinEvents.RaiseRewardsClaimRequested();
 
         ref_audio_source.PlayOneShot(sfx_leave, 1f);
         ExitMinigame();
@@ -355,7 +344,7 @@ public class spin_minigame_manager : MonoBehaviour
     private void ExitMinigame()
     {
         // Clear the collected items and reset the UI
-        collected_items.Clear();
+        SpinEvents.RaiseEconomyResetRequested();
         foreach (Transform child in ref_content_panel.transform)
         {
             Destroy(child.gameObject);
@@ -380,12 +369,11 @@ public class spin_minigame_manager : MonoBehaviour
     {
         // Reset the minigame state
         current_spin_round = 1;
-        num_revives = 0;
         current_zone_type = SpinWheelZoneType.RiskZone;
         current_rewards = bronze_wheel_rewards;
 
         // Clear any previous collected items and UI entries. NOT ACTUALLY NECESSARY
-        collected_items.Clear();
+        SpinEvents.RaiseEconomyResetRequested();
         foreach (Transform child in ref_content_panel.transform)
         {
             Destroy(child.gameObject);

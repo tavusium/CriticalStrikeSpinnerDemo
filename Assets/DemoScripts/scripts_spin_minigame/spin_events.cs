@@ -2,6 +2,28 @@
 using System;
 using UnityEngine;
 
+
+public readonly struct SpinRewardCollectionResult
+{
+    public readonly int index;
+    public readonly RewardEntry reward;
+    public readonly bool is_new;
+
+    public SpinRewardCollectionResult(
+        int index,
+        RewardEntry reward,
+        bool isNew)
+    {
+        this.index = index;
+        this.reward = reward;
+        is_new = isNew;
+    }
+}
+
+
+
+
+
 public static class SpinEvents
 {
     // Zone changes
@@ -17,6 +39,18 @@ public static class SpinEvents
 
     // Spin button
     public static event Action<bool> SpinButtonAvailabilityChanged;
+
+    // Economy
+    public static event Action<RewardEntry> RewardCollectionRequested;
+    public static event Action<SpinRewardCollectionResult> RewardCollected;
+
+    public static event Action RewardsClaimRequested;
+    public static event Action EconomyResetRequested;
+
+    public static event Action RevivePurchaseRequested;
+    public static event Action<bool> RevivePurchaseCompleted;
+
+    public static event Func<int> ReviveCostRequested;
 
 
     public static void RaiseZoneChanged(
@@ -53,4 +87,44 @@ public static class SpinEvents
     {
         SpinButtonAvailabilityChanged?.Invoke(available);
     }
+
+
+    // Economy
+    public static void RaiseRewardCollectionRequested(RewardEntry reward)
+    {
+        RewardCollectionRequested?.Invoke(reward);
+    }
+
+    public static void RaiseRewardCollected(SpinRewardCollectionResult result)
+    {
+        RewardCollected?.Invoke(result);
+    }
+
+    public static void RaiseRewardsClaimRequested()
+    {
+        RewardsClaimRequested?.Invoke();
+    }
+
+    public static void RaiseEconomyResetRequested()
+    {
+        EconomyResetRequested?.Invoke();
+    }
+
+    public static void RaiseRevivePurchaseRequested()
+    {
+        RevivePurchaseRequested?.Invoke();
+    }
+
+    public static void RaiseRevivePurchaseCompleted(bool success)
+    {
+        RevivePurchaseCompleted?.Invoke(success);
+    }
+
+    public static int RequestReviveCost()
+    {
+        return ReviveCostRequested?.Invoke() ?? 0;
+    }
+
+
+
 }
