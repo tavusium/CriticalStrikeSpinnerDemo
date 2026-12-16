@@ -1,20 +1,25 @@
-
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class SpinEconomyManager : MonoBehaviour
 {
     [Header("Currency")]
-    [SerializeField] private player_currency_manager ref_player_currency_manager;
+    [FormerlySerializedAs("ref_player_currency_manager")]
+    [SerializeField] private PlayerCurrenyManager _refPlayerCurrencyManager;
 
     [Header("Revive Settings")]
-    [SerializeField] private int base_revive_cost = 25;
-    [SerializeField] private int revive_cost_multiplier = 2;
+    [FormerlySerializedAs("base_revive_cost")]
+    [SerializeField] private int _baseReviveCost = 25;
 
-    private readonly List<RewardEntry> collected_items = new();
+    [FormerlySerializedAs("revive_cost_multiplier")]
+    [SerializeField] private int _reviveCostMultiplier = 2;
 
-    private int num_revives = 0;
+    [FormerlySerializedAs("collected_items")]
+    private readonly List<RewardEntry> _collectedItems = new();
 
+    [FormerlySerializedAs("num_revives")]
+    private int _numRevives = 0;
 
     private void OnEnable()
     {
@@ -25,7 +30,6 @@ public class SpinEconomyManager : MonoBehaviour
         SpinEvents.ReviveCostRequested += CalculateReviveCost;
     }
 
-
     private void OnDisable()
     {
         SpinEvents.RewardCollectionRequested -= HandleRewardCollectionRequested;
@@ -35,93 +39,88 @@ public class SpinEconomyManager : MonoBehaviour
         SpinEvents.ReviveCostRequested -= CalculateReviveCost;
     }
 
-
     // Reward collection
 
-    private void HandleRewardCollectionRequested(RewardEntry reward)
+    private void HandleRewardCollectionRequested(RewardEntry _reward)
     {
-        int possibleIndex = collected_items.FindIndex(
-            item => item.item_data.item_id == reward.item_data.item_id
+        int _possibleIndex = _collectedItems.FindIndex(
+            _item => _item.item_data.item_id == _reward.item_data.item_id
         );
 
-        bool isNew = possibleIndex == -1;
+        bool _isNew = _possibleIndex == -1;
 
-        if (isNew)
+        if (_isNew)
         {
-            collected_items.Add(new RewardEntry
+            _collectedItems.Add(new RewardEntry
             {
-                item_data = reward.item_data,
-                amount = reward.amount
+                item_data = _reward.item_data,
+                amount = _reward.amount
             });
 
-            possibleIndex = collected_items.Count - 1;
+            _possibleIndex = _collectedItems.Count - 1;
         }
         else
         {
-            collected_items[possibleIndex].amount += reward.amount;
+            _collectedItems[_possibleIndex].amount += _reward.amount;
         }
 
-        SpinRewardCollectionResult result =
+        SpinRewardCollectionResult _result =
             new SpinRewardCollectionResult(
-                possibleIndex,
-                collected_items[possibleIndex],
-                isNew
+                _possibleIndex,
+                _collectedItems[_possibleIndex],
+                _isNew
             );
 
-        SpinEvents.RaiseRewardCollected(result);
+        SpinEvents.RaiseRewardCollected(_result);
     }
-
 
     // Claim rewards
 
     private void HandleRewardsClaimRequested()
     {
-        foreach (RewardEntry item in collected_items)
+        foreach (RewardEntry _item in _collectedItems)
         {
-            ref_player_currency_manager.AddToPlayerInventory(
-                item.item_data.reward_type,
-                item.amount
+            _refPlayerCurrencyManager.AddToPlayerInventory(
+                _item.item_data.reward_type,
+                _item.amount
             );
         }
 
-        collected_items.Clear();
+        _collectedItems.Clear();
     }
-
 
     // Reset
 
     private void HandleEconomyResetRequested()
     {
-        collected_items.Clear();
-        num_revives = 0;
+        _collectedItems.Clear();
+        _numRevives = 0;
     }
-
 
     // Revive
 
     private int CalculateReviveCost()
     {
-        return base_revive_cost *
-               (int)Mathf.Pow(revive_cost_multiplier, num_revives);
+        return _baseReviveCost *
+               (int)Mathf.Pow(_reviveCostMultiplier, _numRevives);
     }
-
 
     private void HandleRevivePurchaseRequested()
     {
-        int playerGold = ref_player_currency_manager.GetPlayerGold();
-        int reviveCost = CalculateReviveCost();
+        int _playerGold = _refPlayerCurrencyManager.GetPlayerGold();
+        int _reviveCost = CalculateReviveCost();
 
-        if (playerGold < reviveCost)
+        if (_playerGold < _reviveCost)
         {
             SpinEvents.RaiseRevivePurchaseCompleted(false);
             return;
         }
 
-        ref_player_currency_manager.UpdatePlayerGold(
-            playerGold - reviveCost
+        _refPlayerCurrencyManager.UpdatePlayerGold(
+            _playerGold - _reviveCost
         );
 
-        num_revives++;
+        _numRevives++;
 
         SpinEvents.RaiseRevivePurchaseCompleted(true);
     }

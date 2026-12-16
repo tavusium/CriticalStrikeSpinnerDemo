@@ -1,41 +1,41 @@
-
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 
-public class ui_comp_reward_entry : MonoBehaviour
+public class UICompRewardEntry : MonoBehaviour
 {
-    [SerializeField] private Image icon;
+    [SerializeField, FormerlySerializedAs("icon")] private Image _icon;
     //[SerializeField] private TMP_Text nameText;
-    [SerializeField] private TMP_Text amount_text;
+    [SerializeField, FormerlySerializedAs("amount_text")] private TMP_Text _amountText;
 
-    private int amount_value = 0;
+    private int _amountValue = 0;
 
-    public void Setup(spin_reward_item_data data, int amount)
+    public void Setup(spin_reward_item_data _data, int _amount)
     {
-        icon.sprite = data.item_icon;
-        amount_text.text = "0";
+        _icon.sprite = _data.item_icon;
+        _amountText.text = "0";
 
-        DOVirtual.Int(0, amount, 1f,
-        value => amount_text.text = value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))
+        DOVirtual.Int(0, _amount, 1f,
+        _value => _amountText.text = _value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))
         .SetEase(Ease.InOutSine)
         .SetDelay(1f)
         .SetLink(gameObject);
 
-        amount_value = amount;
+        _amountValue = _amount;
 
     }
 
-    public void UpdateAmount(int new_amount)
+    public void UpdateAmount(int _newAmount)
     {
-        DOVirtual.Int(amount_value, new_amount, 1f,
-        value => amount_text.text = value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))
+        DOVirtual.Int(_amountValue, _newAmount, 1f,
+        _value => _amountText.text = _value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))
         .SetEase(Ease.InOutSine)
         .SetDelay(1f)
         .SetLink(gameObject);
 
-        amount_value = new_amount;
+        _amountValue = _newAmount;
     }
 
 

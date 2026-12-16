@@ -3,108 +3,144 @@ using DG.Tweening;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
+using UnityEngine.Serialization;
 
-public class Spin_Manager : MonoBehaviour
+public class SpinManager : MonoBehaviour
 {
-
     [Header("Spin Settings")]
-    [SerializeField] private float spin_duration = 2.3f;
+    [FormerlySerializedAs("spin_duration")]
+    [SerializeField] private float _spinDuration = 2.3f;
 
     [Header("Appearance")]
-    [SerializeField] private spin_wheel_zone_appearence wheel_sprites;
+    [FormerlySerializedAs("wheel_sprites")]
+    [SerializeField] private spin_wheel_zone_appearence _wheelSprites;
 
     [Header("Audio")]
-    [SerializeField] private AudioSource ref_audio_source;
+    [FormerlySerializedAs("ref_audio_source")]
+    [SerializeField] private AudioSource _refAudioSource;
 
-    [SerializeField] private AudioClip sfx_barrel_spin;
-    [SerializeField] private AudioClip sfx_revolver_clicks;
-    [SerializeField] private AudioClip sfx_gunshot;
-    [SerializeField] private AudioClip sfx_collect_cash;
-    [SerializeField] private AudioClip sfx_collect_gold;
-    [SerializeField] private AudioClip sfx_collect_item;
-    [SerializeField] private AudioClip sfx_outcome_item;
-    [SerializeField] private AudioClip sfx_outcome_item_valuable;
-    [SerializeField] private AudioClip sfx_zone_safe_super;
+    [FormerlySerializedAs("sfx_barrel_spin")]
+    [SerializeField] private AudioClip _sfxBarrelSpin;
 
+    [FormerlySerializedAs("sfx_revolver_clicks")]
+    [SerializeField] private AudioClip _sfxRevolverClicks;
+
+    [FormerlySerializedAs("sfx_gunshot")]
+    [SerializeField] private AudioClip _sfxGunshot;
+
+    [FormerlySerializedAs("sfx_collect_cash")]
+    [SerializeField] private AudioClip _sfxCollectCash;
+
+    [FormerlySerializedAs("sfx_collect_gold")]
+    [SerializeField] private AudioClip _sfxCollectGold;
+
+    [FormerlySerializedAs("sfx_collect_item")]
+    [SerializeField] private AudioClip _sfxCollectItem;
+
+    [FormerlySerializedAs("sfx_outcome_item")]
+    [SerializeField] private AudioClip _sfxOutcomeItem;
+
+    [FormerlySerializedAs("sfx_outcome_item_valuable")]
+    [SerializeField] private AudioClip _sfxOutcomeItemValuable;
+
+    [FormerlySerializedAs("sfx_zone_safe_super")]
+    [SerializeField] private AudioClip _sfxZoneSafeSuper;
 
     [Header("UI References")]
-    [SerializeField] private GameObject ref_wheel_collection;
-    [SerializeField] private GameObject ref_wheel_barrel;
-    [SerializeField] private spin_wheel_barrel ref_wheel_barrel_component;
-    [SerializeField] private TMP_Text ref_wheel_title_tmp;
-    [SerializeField] private TMP_Text ref_wheel_description_tmp;
-    [SerializeField] private Image ref_wheel_indicator_image;
-    [SerializeField] private Button ref_spin_button; // offload this to minigame manager
-    [SerializeField] private Button ref_ui_rewards_leave_button;
+    [FormerlySerializedAs("ref_wheel_collection")]
+    [SerializeField] private GameObject _refWheelCollection;
 
-    private ui_reward_fly_effect ref_ui_reward_fly_effect;
+    [FormerlySerializedAs("ref_wheel_barrel")]
+    [SerializeField] private GameObject _refWheelBarrel;
 
+    [FormerlySerializedAs("ref_wheel_barrel_component")]
+    [SerializeField] private SpinWheelBarrel _refWheelBarrelComponent;
+
+    [FormerlySerializedAs("ref_wheel_title_tmp")]
+    [SerializeField] private TMP_Text _refWheelTitleTmp;
+
+    [FormerlySerializedAs("ref_wheel_description_tmp")]
+    [SerializeField] private TMP_Text _refWheelDescriptionTmp;
+
+    [FormerlySerializedAs("ref_wheel_indicator_image")]
+    [SerializeField] private Image _refWheelIndicatorImage;
+
+    [FormerlySerializedAs("ref_spin_button")]
+    [SerializeField] private Button _refSpinButton; // offload this to minigame manager
+
+    [FormerlySerializedAs("ref_ui_rewards_leave_button")]
+    [SerializeField] private Button _refUiRewardsLeaveButton;
+
+    private UIRewardFlyEffect _refUiRewardFlyEffect;
 
     // Lists of item IDs for different sound effects
     // There can be better ways to do this, but for now, this is a simple approach.
-    private List<SpinRewardType> cash_sfx_id_list = new List<SpinRewardType>
-    { SpinRewardType.Cash, SpinRewardType.PointsArmor, SpinRewardType.PointsKnife, SpinRewardType.PointsPistol, SpinRewardType.PointsRifle,
-        SpinRewardType.PointsShotgun, SpinRewardType.PointsSniper, SpinRewardType.PointsSMG, SpinRewardType.PointsVest, SpinRewardType.PointsSubmachine };
-    private List<SpinRewardType> gold_sfx_id_list = new List<SpinRewardType>
-    { SpinRewardType.Gold, SpinRewardType.GrenadeM26, SpinRewardType.GrenadeM67, SpinRewardType.Molotov, SpinRewardType.Healthshot2Regenerator, SpinRewardType.Healthshot2Neurostim };
+    private List<SpinRewardType> _cashSfxIdList = new List<SpinRewardType>
+    {
+        SpinRewardType.Cash, SpinRewardType.PointsArmor, SpinRewardType.PointsKnife,
+        SpinRewardType.PointsPistol, SpinRewardType.PointsRifle,
+        SpinRewardType.PointsShotgun, SpinRewardType.PointsSniper,
+        SpinRewardType.PointsSMG, SpinRewardType.PointsVest, SpinRewardType.PointsSubmachine
+    };
 
+    private List<SpinRewardType> _goldSfxIdList = new List<SpinRewardType>
+    {
+        SpinRewardType.Gold, SpinRewardType.GrenadeM26, SpinRewardType.GrenadeM67,
+        SpinRewardType.Molotov, SpinRewardType.Healthshot2Regenerator,
+        SpinRewardType.Healthshot2Neurostim
+    };
 
     // Wheel states
-    private SpinWheelZoneType current_zone_type = SpinWheelZoneType.RiskZone;
-    private bool is_spinning = false;
-    private int landed_index = 0;
-
-
-
+    private SpinWheelZoneType _currentZoneType = SpinWheelZoneType.RiskZone;
+    private bool _isSpinning = false;
+    private int _landedIndex = 0;
 
     // Editor-only validation method to get the button references
     private void OnValidate()
     {
-        if (ref_spin_button == null)
-            ref_spin_button = GameObject.Find("UI_button_spin").GetComponent<Button>();
+        if (_refSpinButton == null)
+            _refSpinButton = GameObject.Find("UI_button_spin").GetComponent<Button>();
 
-        if (ref_wheel_collection == null)
-            ref_wheel_collection = GameObject.Find("UI_wheel_collection");
+        if (_refWheelCollection == null)
+            _refWheelCollection = GameObject.Find("UI_wheel_collection");
 
-        if (ref_wheel_barrel == null)
-            ref_wheel_barrel = GameObject.Find("UI_wheel_barrel");
+        if (_refWheelBarrel == null)
+            _refWheelBarrel = GameObject.Find("UI_wheel_barrel");
 
-        if (ref_wheel_barrel_component == null)
-            ref_wheel_barrel_component = ref_wheel_barrel.GetComponent<spin_wheel_barrel>();
+        if (_refWheelBarrelComponent == null)
+            _refWheelBarrelComponent = _refWheelBarrel.GetComponent<SpinWheelBarrel>();
 
-        if (ref_wheel_title_tmp == null)
-            ref_wheel_title_tmp = GameObject.Find("UI_wheel_title_value").GetComponent<TMP_Text>();
+        if (_refWheelTitleTmp == null)
+            _refWheelTitleTmp = GameObject.Find("UI_wheel_title_value").GetComponent<TMP_Text>();
 
-        if (ref_wheel_description_tmp == null)
-            ref_wheel_description_tmp = GameObject.Find("UI_wheel_description_value").GetComponent<TMP_Text>();
+        if (_refWheelDescriptionTmp == null)
+            _refWheelDescriptionTmp = GameObject.Find("UI_wheel_description_value").GetComponent<TMP_Text>();
 
-        if (ref_wheel_indicator_image == null)
-            ref_wheel_indicator_image = GameObject.Find("UI_wheel_indicator").GetComponent<Image>();
+        if (_refWheelIndicatorImage == null)
+            _refWheelIndicatorImage = GameObject.Find("UI_wheel_indicator").GetComponent<Image>();
 
-        if (ref_ui_rewards_leave_button == null)
-            ref_ui_rewards_leave_button = GameObject.Find("UI_rewards_button_leave").GetComponent<Button>();
+        if (_refUiRewardsLeaveButton == null)
+            _refUiRewardsLeaveButton = GameObject.Find("UI_rewards_button_leave").GetComponent<Button>();
 
-        if (ref_audio_source == null)
-            ref_audio_source = GameObject.Find("audiosource_sfx").GetComponent<AudioSource>();
-
-
+        if (_refAudioSource == null)
+            _refAudioSource = GameObject.Find("audiosource_sfx").GetComponent<AudioSource>();
     }
 
     private void OnEnable()
     {
-        ref_spin_button.onClick.AddListener(SpinWheel);
+        _refSpinButton.onClick.AddListener(SpinWheel);
 
         SpinEvents.ZoneChanged += HandleZoneChanged;
         SpinEvents.BombLanded += HandleBombLanded;
         SpinEvents.RewardPresentationRequested += HandleRewardPresentationRequested;
         SpinEvents.SpinButtonAvailabilityChanged += HandleSpinButtonAvailabilityChanged;
 
-        ref_ui_reward_fly_effect = GetComponent<ui_reward_fly_effect>();
+        _refUiRewardFlyEffect = GetComponent<UIRewardFlyEffect>();
     }
 
     private void OnDisable()
     {
-        ref_spin_button.onClick.RemoveListener(SpinWheel);
+        _refSpinButton.onClick.RemoveListener(SpinWheel);
 
         SpinEvents.ZoneChanged -= HandleZoneChanged;
         SpinEvents.BombLanded -= HandleBombLanded;
@@ -112,50 +148,45 @@ public class Spin_Manager : MonoBehaviour
         SpinEvents.SpinButtonAvailabilityChanged -= HandleSpinButtonAvailabilityChanged;
     }
 
-
     private void HandleZoneChanged(
-    SpinWheelZoneType zone_type,
-    spin_wheel_zone_reward_list rewards,
-    bool is_silent)
+        SpinWheelZoneType _zoneType,
+        spin_wheel_zone_reward_list _rewards,
+        bool _isSilent)
     {
-        current_zone_type = zone_type;
+        _currentZoneType = _zoneType;
 
-        if (is_silent)
+        if (_isSilent)
         {
             // Update the wheel's appearance and data based on the zone type
-            ref_wheel_barrel_component.ReconstructBarrel(rewards);
-            SwitchWheelZoneUI(zone_type);
+            _refWheelBarrelComponent.ReconstructBarrel(_rewards);
+            SwitchWheelZoneUI(_zoneType);
             UpdateLeaveButtonState();
             return;
         }
 
-
-
         // Update the wheel's appearance and data based on the zone type
         DisableSpinButton();
 
-        ref_audio_source.PlayOneShot(sfx_revolver_clicks, 0.5f);
+        _refAudioSource.PlayOneShot(_sfxRevolverClicks, 0.5f);
 
-        if (zone_type == SpinWheelZoneType.SafeZone || zone_type == SpinWheelZoneType.SuperZone)
+        if (_zoneType == SpinWheelZoneType.SafeZone || _zoneType == SpinWheelZoneType.SuperZone)
         {
-            ref_audio_source.PlayOneShot(sfx_zone_safe_super, 0.8f);
+            _refAudioSource.PlayOneShot(_sfxZoneSafeSuper, 0.8f);
         }
 
-
-        ref_wheel_collection.transform.DOLocalRotate(new Vector3(0, 180f, 0), 0.5f, RotateMode.FastBeyond360).SetLink(gameObject)
+        _refWheelCollection.transform.DOLocalRotate(new Vector3(0, 180f, 0), 0.5f, RotateMode.FastBeyond360).SetLink(gameObject)
         .SetRelative()
         .SetEase(Ease.InSine)
         .OnComplete(() =>
         {
-            SwitchWheelZoneUI(zone_type);
+            SwitchWheelZoneUI(_zoneType);
 
             // Change slot contents while the wheel is flipped
             // Timing and Animation of this reconstruction can be adjusted for better visual effect.
             // But this version feels enough for now.
-            ref_wheel_barrel_component.ReconstructBarrel(rewards);
+            _refWheelBarrelComponent.ReconstructBarrel(_rewards);
 
-
-            ref_wheel_collection.transform.DOLocalRotate(new Vector3(0, 180f, 0), 0.5f, RotateMode.FastBeyond360).SetLink(gameObject)
+            _refWheelCollection.transform.DOLocalRotate(new Vector3(0, 180f, 0), 0.5f, RotateMode.FastBeyond360).SetLink(gameObject)
             .SetRelative()
             .SetEase(Ease.OutSine)
             .OnComplete(() =>
@@ -163,92 +194,82 @@ public class Spin_Manager : MonoBehaviour
                 EnableSpinButton();
                 UpdateLeaveButtonState();
             });
-
         });
-
-
-
     }
 
     public void SpinWheel()
     {
-        if (is_spinning) return;
-        is_spinning = true;
-
+        if (_isSpinning) return;
+        _isSpinning = true;
 
         // Generate a random number of steps to move forward
-        int forward_index = Random.Range(0, 8); // How many steps from the current index to move forward
-        landed_index = (forward_index + landed_index) % 8;
+        int _forwardIndex = Random.Range(0, 8); // How many steps from the current index to move forward
+        _landedIndex = (_forwardIndex + _landedIndex) % 8;
 
         // Spin to the current index plus 3-4 full rotations to cause the wheel to spin multiple times.
-        float spin_angle = 45f * forward_index + 1080f; // Each index spans 45 degrees.
+        float _spinAngle = 45f * _forwardIndex + 1080f; // Each index spans 45 degrees.
 
         DisableSpinButton();
         UpdateLeaveButtonState();
 
         // Play the spin sound effect
-        ref_audio_source.PlayOneShot(sfx_barrel_spin);
+        _refAudioSource.PlayOneShot(_sfxBarrelSpin);
 
         // Animate the wheel spinning with a shake effect
-        ref_wheel_barrel.transform.DOShakeScale(1f, 0.025f, 10, 90, false).SetLink(gameObject);
-        ref_wheel_barrel.transform.DORotate(new Vector3(0, 0, spin_angle), spin_duration, RotateMode.FastBeyond360).SetLink(gameObject)
+        _refWheelBarrel.transform.DOShakeScale(1f, 0.025f, 10, 90, false).SetLink(gameObject);
+        _refWheelBarrel.transform.DORotate(new Vector3(0, 0, _spinAngle), _spinDuration, RotateMode.FastBeyond360).SetLink(gameObject)
         .SetRelative(true)
         .SetEase(Ease.OutSine)
         .OnComplete(() =>
         {
-            is_spinning = false;
-
+            _isSpinning = false;
 
             DOVirtual.DelayedCall(0.15f, () =>
             {
-                SpinEvents.RaiseSpinLanded(landed_index);
+                SpinEvents.RaiseSpinLanded(_landedIndex);
             }).SetLink(gameObject);
-
         });
-
-
-
     }
 
     private void HandleRewardPresentationRequested(
-        RewardEntry landed_reward,
-        RectTransform target)
+        RewardEntry _landedReward,
+        RectTransform _target)
     {
-        int num_of_fly_effects =
-            landed_reward.amount < 10 ? landed_reward.amount : 15;
+        int _numOfFlyEffects =
+            _landedReward.amount < 10 ? _landedReward.amount : 15;
 
-        if (landed_reward.amount == 1 ||
-            landed_reward.item_data.reward_type == SpinRewardType.Gold)
+        if (_landedReward.amount == 1 ||
+            _landedReward.item_data.reward_type == SpinRewardType.Gold)
         {
-            ref_audio_source.PlayOneShot(sfx_outcome_item_valuable, 1f);
+            _refAudioSource.PlayOneShot(_sfxOutcomeItemValuable, 1f);
         }
         else
         {
-            ref_audio_source.PlayOneShot(sfx_outcome_item, 1f);
+            _refAudioSource.PlayOneShot(_sfxOutcomeItem, 1f);
         }
 
-        ref_ui_reward_fly_effect.StartFlyEffect(
-            landed_reward.item_data.item_icon,
+        _refUiRewardFlyEffect.StartFlyEffect(
+            _landedReward.item_data.item_icon,
             new Vector2(0, 200),
-            target,
-            num_of_fly_effects
+            _target,
+            _numOfFlyEffects
         );
 
         android_vibration.Medium();
 
         DOVirtual.DelayedCall(1f, () =>
         {
-            if (cash_sfx_id_list.Contains(landed_reward.item_data.reward_type))
+            if (_cashSfxIdList.Contains(_landedReward.item_data.reward_type))
             {
-                ref_audio_source.PlayOneShot(sfx_collect_cash, 1f);
+                _refAudioSource.PlayOneShot(_sfxCollectCash, 1f);
             }
-            else if (gold_sfx_id_list.Contains(landed_reward.item_data.reward_type))
+            else if (_goldSfxIdList.Contains(_landedReward.item_data.reward_type))
             {
-                ref_audio_source.PlayOneShot(sfx_collect_gold, 1f);
+                _refAudioSource.PlayOneShot(_sfxCollectGold, 1f);
             }
             else
             {
-                ref_audio_source.PlayOneShot(sfx_collect_item, 1f);
+                _refAudioSource.PlayOneShot(_sfxCollectItem, 1f);
             }
         }).SetLink(gameObject);
 
@@ -260,79 +281,75 @@ public class Spin_Manager : MonoBehaviour
 
     private void HandleBombLanded()
     {
-        ref_audio_source.PlayOneShot(sfx_gunshot, 1f);
+        _refAudioSource.PlayOneShot(_sfxGunshot, 1f);
         android_vibration.Heavy();
     }
 
-    private void HandleSpinButtonAvailabilityChanged(bool available)
+    private void HandleSpinButtonAvailabilityChanged(bool _available)
     {
-        if (available)
+        if (_available)
             EnableSpinButton();
         else
             DisableSpinButton();
     }
 
-
-    private void SwitchWheelZoneUI(SpinWheelZoneType zone_type)
+    private void SwitchWheelZoneUI(SpinWheelZoneType _zoneType)
     {
-        switch (zone_type)
+        switch (_zoneType)
         {
             case SpinWheelZoneType.RiskZone:
-                ref_wheel_barrel.GetComponent<Image>().sprite = wheel_sprites.risk_zone_wheel_sprite;
-                ref_wheel_indicator_image.sprite = wheel_sprites.risk_zone_indicator_sprite;
-                ref_wheel_title_tmp.text = wheel_sprites.risk_zone_title_text;
-                ref_wheel_title_tmp.color = wheel_sprites.risk_zone_title_color;
-                ref_wheel_description_tmp.text = wheel_sprites.risk_zone_description_text;
-                ref_wheel_description_tmp.color = wheel_sprites.risk_zone_description_color;
+                _refWheelBarrel.GetComponent<Image>().sprite = _wheelSprites.risk_zone_wheel_sprite;
+                _refWheelIndicatorImage.sprite = _wheelSprites.risk_zone_indicator_sprite;
+                _refWheelTitleTmp.text = _wheelSprites.risk_zone_title_text;
+                _refWheelTitleTmp.color = _wheelSprites.risk_zone_title_color;
+                _refWheelDescriptionTmp.text = _wheelSprites.risk_zone_description_text;
+                _refWheelDescriptionTmp.color = _wheelSprites.risk_zone_description_color;
                 break;
+
             case SpinWheelZoneType.SafeZone:
-                ref_wheel_barrel.GetComponent<Image>().sprite = wheel_sprites.safe_zone_wheel_sprite;
-                ref_wheel_indicator_image.sprite = wheel_sprites.safe_zone_indicator_sprite;
-                ref_wheel_title_tmp.text = wheel_sprites.safe_zone_title_text;
-                ref_wheel_title_tmp.color = wheel_sprites.safe_zone_title_color;
-                ref_wheel_description_tmp.text = wheel_sprites.safe_zone_description_text;
-                ref_wheel_description_tmp.color = wheel_sprites.safe_zone_description_color;
+                _refWheelBarrel.GetComponent<Image>().sprite = _wheelSprites.safe_zone_wheel_sprite;
+                _refWheelIndicatorImage.sprite = _wheelSprites.safe_zone_indicator_sprite;
+                _refWheelTitleTmp.text = _wheelSprites.safe_zone_title_text;
+                _refWheelTitleTmp.color = _wheelSprites.safe_zone_title_color;
+                _refWheelDescriptionTmp.text = _wheelSprites.safe_zone_description_text;
+                _refWheelDescriptionTmp.color = _wheelSprites.safe_zone_description_color;
                 break;
+
             case SpinWheelZoneType.SuperZone:
-                ref_wheel_barrel.GetComponent<Image>().sprite = wheel_sprites.super_zone_wheel_sprite;
-                ref_wheel_indicator_image.sprite = wheel_sprites.super_zone_indicator_sprite;
-                ref_wheel_title_tmp.text = wheel_sprites.super_zone_title_text;
-                ref_wheel_title_tmp.color = wheel_sprites.super_zone_title_color;
-                ref_wheel_description_tmp.text = wheel_sprites.super_zone_description_text;
-                ref_wheel_description_tmp.color = wheel_sprites.super_zone_description_color;
+                _refWheelBarrel.GetComponent<Image>().sprite = _wheelSprites.super_zone_wheel_sprite;
+                _refWheelIndicatorImage.sprite = _wheelSprites.super_zone_indicator_sprite;
+                _refWheelTitleTmp.text = _wheelSprites.super_zone_title_text;
+                _refWheelTitleTmp.color = _wheelSprites.super_zone_title_color;
+                _refWheelDescriptionTmp.text = _wheelSprites.super_zone_description_text;
+                _refWheelDescriptionTmp.color = _wheelSprites.super_zone_description_color;
                 break;
         }
     }
 
-
     private void UpdateLeaveButtonState()
     {
-        bool shouldEnable =
-            !is_spinning &&
-            (current_zone_type == SpinWheelZoneType.SafeZone ||
-             current_zone_type == SpinWheelZoneType.SuperZone);
+        bool _shouldEnable =
+            !_isSpinning &&
+            (_currentZoneType == SpinWheelZoneType.SafeZone ||
+             _currentZoneType == SpinWheelZoneType.SuperZone);
 
-        if (ref_ui_rewards_leave_button.interactable == shouldEnable)
+        if (_refUiRewardsLeaveButton.interactable == _shouldEnable)
             return;
 
-        ref_ui_rewards_leave_button.interactable = shouldEnable;
-        ref_ui_rewards_leave_button.image.DOFade(
-            shouldEnable ? 1f : 0.5f, 0.2f).SetLink(gameObject);
+        _refUiRewardsLeaveButton.interactable = _shouldEnable;
+        _refUiRewardsLeaveButton.image.DOFade(
+            _shouldEnable ? 1f : 0.5f, 0.2f).SetLink(gameObject);
     }
-
-
-
 
     public void DisableSpinButton()
     {
-        ref_spin_button.interactable = false;
-        ref_spin_button.image.DOFade(0.5f, 0.2f).SetLink(gameObject);
+        _refSpinButton.interactable = false;
+        _refSpinButton.image.DOFade(0.5f, 0.2f).SetLink(gameObject);
     }
 
     public void EnableSpinButton()
     {
-        ref_spin_button.interactable = true;
-        ref_spin_button.image.DOFade(1f, 0.2f).SetLink(gameObject);
+        _refSpinButton.interactable = true;
+        _refSpinButton.image.DOFade(1f, 0.2f).SetLink(gameObject);
     }
-
 }

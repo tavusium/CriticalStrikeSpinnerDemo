@@ -1,43 +1,46 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 
-public class ui_spin_lastchance_box : MonoBehaviour
+public class UISpinLastchanceBox : MonoBehaviour
 {
-    [SerializeField] private spin_minigame_manager ref_spin_minigame_manager;
-    [SerializeField] private Button ref_button_lastchance_lose;
-    [SerializeField] private Button ref_button_lastchance_goback;
+    [FormerlySerializedAs("ref_spin_minigame_manager")]
+    [SerializeField] private SpinMinigameManager _refSpinMinigameManager;
 
+    [FormerlySerializedAs("ref_button_lastchance_lose")]
+    [SerializeField] private Button _refButtonLastchanceLose;
+
+    [FormerlySerializedAs("ref_button_lastchance_goback")]
+    [SerializeField] private Button _refButtonLastchanceGoback;
 
     private void OnValidate()
     {
-        if (ref_button_lastchance_lose == null)
-            ref_button_lastchance_lose = GameObject.Find("UI_lastchance_button_lose").GetComponent<Button>();
-        if (ref_button_lastchance_goback == null)
-            ref_button_lastchance_goback = GameObject.Find("UI_lastchance_button_goback").GetComponent<Button>();
-    }
+        if (_refButtonLastchanceLose == null)
+            _refButtonLastchanceLose = GameObject.Find("UI_lastchance_button_lose").GetComponent<Button>();
 
+        if (_refButtonLastchanceGoback == null)
+            _refButtonLastchanceGoback = GameObject.Find("UI_lastchance_button_goback").GetComponent<Button>();
+    }
 
     private void OnEnable()
     {
-        ref_button_lastchance_lose.onClick.AddListener(OnLoseClicked);
-        ref_button_lastchance_goback.onClick.AddListener(OnGoBackClicked);
+        _refButtonLastchanceLose.onClick.AddListener(OnLoseClicked);
+        _refButtonLastchanceGoback.onClick.AddListener(OnGoBackClicked);
     }
 
     private void OnDisable()
     {
-        ref_button_lastchance_lose.onClick.RemoveListener(OnLoseClicked);
-        ref_button_lastchance_goback.onClick.RemoveListener(OnGoBackClicked);
+        _refButtonLastchanceLose.onClick.RemoveListener(OnLoseClicked);
+        _refButtonLastchanceGoback.onClick.RemoveListener(OnGoBackClicked);
     }
 
     private void OnLoseClicked()
     {
-        ref_spin_minigame_manager.HandleLastChanceGiveUp();
+        _refSpinMinigameManager.HandleLastChanceGiveUp();
     }
 
     private void OnGoBackClicked()
     {
-        ref_spin_minigame_manager.HandleLastChanceGoBack();
+        _refSpinMinigameManager.HandleLastChanceGoBack();
     }
-
-
 }

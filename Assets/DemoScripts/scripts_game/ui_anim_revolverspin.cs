@@ -2,7 +2,7 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class ui_anim_revolverspin : MonoBehaviour
+public class UIAnimRevolverSpin : MonoBehaviour
 {
     private Tween _rotationTween;
 

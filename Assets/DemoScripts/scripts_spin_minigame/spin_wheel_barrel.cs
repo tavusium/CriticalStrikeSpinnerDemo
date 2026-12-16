@@ -3,12 +3,12 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class spin_wheel_barrel : MonoBehaviour
+public class SpinWheelBarrel : MonoBehaviour
 {
 
-    private List<Image> slot_images = new List<Image>();
+    private List<Image> _slotImages = new List<Image>();
 
-    private List<TMP_Text> slot_amount_texts = new List<TMP_Text>();
+    private List<TMP_Text> _slotAmountTexts = new List<TMP_Text>();
 
 
     private void Awake()
@@ -18,32 +18,32 @@ public class spin_wheel_barrel : MonoBehaviour
 
     private void GetSlotComponents()
     {
-        slot_images.Clear();
+        _slotImages.Clear();
 
-        foreach (Transform child in transform)
+        foreach (Transform _child in transform)
         {
 
-            Image img = child.GetComponent<Image>();
-            if (img != null)
+            Image _img = _child.GetComponent<Image>();
+            if (_img != null)
             {
-                slot_images.Add(img);
-                TMP_Text amount_text = child.GetComponentInChildren<TMP_Text>();
-                if (amount_text != null)
+                _slotImages.Add(_img);
+                TMP_Text _amountText = _child.GetComponentInChildren<TMP_Text>();
+                if (_amountText != null)
                 {
-                    slot_amount_texts.Add(amount_text);
+                    _slotAmountTexts.Add(_amountText);
                 }
             }
         }
     }
 
 
-    public void ReconstructBarrel(spin_wheel_zone_reward_list reward_list)
+    public void ReconstructBarrel(spin_wheel_zone_reward_list _rewardList)
     {
-        for (int i = 0; i < reward_list.reward_list.Length; i++)
+        for (int _i = 0; _i < _rewardList.reward_list.Length; _i++)
         {
-            RewardEntry reward = reward_list.reward_list[i];
-            slot_images[i].sprite = reward.item_data.item_icon;
-            slot_amount_texts[i].text = reward.item_data.reward_type == SpinRewardType.Bomb ? "" : "x" + reward.amount.ToString();
+            RewardEntry _reward = _rewardList.reward_list[_i];
+            _slotImages[_i].sprite = _reward.item_data.item_icon;
+            _slotAmountTexts[_i].text = _reward.item_data.reward_type == SpinRewardType.Bomb ? "" : "x" + _reward.amount.ToString();
         }
 
     }

@@ -1,29 +1,29 @@
-
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 
 public class SpinPresentationManager : MonoBehaviour
 {
     [Header("UI References")]
-    [SerializeField] private GameObject ref_content_panel;
-    [SerializeField] private GameObject ref_loseview_popup;
-    [SerializeField] private GameObject ref_lastchance_popup;
-    [SerializeField] private GameObject ref_leave_popup;
-    [SerializeField] private GameObject ref_ui_minigame;
+    [SerializeField, FormerlySerializedAs("ref_content_panel")] private GameObject _refContentPanel;
+    [SerializeField, FormerlySerializedAs("ref_loseview_popup")] private GameObject _refLoseviewPopup;
+    [SerializeField, FormerlySerializedAs("ref_lastchance_popup")] private GameObject _refLastchancePopup;
+    [SerializeField, FormerlySerializedAs("ref_leave_popup")] private GameObject _refLeavePopup;
+    [SerializeField, FormerlySerializedAs("ref_ui_minigame")] private GameObject _refUiMinigame;
 
     [Header("External UI Manager")]
-    [SerializeField] private UI_mainscreen_manager ref_ui_mainscreen_manager;
+    [SerializeField, FormerlySerializedAs("ref_ui_mainscreen_manager")] private UIMainScreenManager _refUiMainscreenManager;
 
     [Header("Prefab References")]
-    [SerializeField] private ui_comp_reward_entry prefab_content_entry;
+    [SerializeField, FormerlySerializedAs("prefab_content_entry")] private UICompRewardEntry _prefabContentEntry;
 
     [Header("Audio")]
-    [SerializeField] private AudioSource ref_audio_source;
-    [SerializeField] private AudioClip sfx_revive;
-    [SerializeField] private AudioClip sfx_giveup;
-    [SerializeField] private AudioClip sfx_leave;
-    [SerializeField] private AudioClip sfx_goback;
-    [SerializeField] private AudioClip sfx_lastchance_panel;
+    [SerializeField, FormerlySerializedAs("ref_audio_source")] private AudioSource _refAudioSource;
+    [SerializeField, FormerlySerializedAs("sfx_revive")] private AudioClip _sfxRevive;
+    [SerializeField, FormerlySerializedAs("sfx_giveup")] private AudioClip _sfxGiveup;
+    [SerializeField, FormerlySerializedAs("sfx_leave")] private AudioClip _sfxLeave;
+    [SerializeField, FormerlySerializedAs("sfx_goback")] private AudioClip _sfxGoback;
+    [SerializeField, FormerlySerializedAs("sfx_lastchance_panel")] private AudioClip _sfxLastchancePanel;
 
     private void OnEnable()
     {
@@ -61,55 +61,55 @@ public class SpinPresentationManager : MonoBehaviour
 
     private void Awake()
     {
-        ref_loseview_popup.SetActive(false);
-        ref_lastchance_popup.SetActive(false);
-        ref_leave_popup.SetActive(false);
-        ref_ui_minigame.SetActive(false);
+        _refLoseviewPopup.SetActive(false);
+        _refLastchancePopup.SetActive(false);
+        _refLeavePopup.SetActive(false);
+        _refUiMinigame.SetActive(false);
     }
 
-    private void HandleRewardCollected(SpinRewardCollectionResult result)
+    private void HandleRewardCollected(SpinRewardCollectionResult _result)
     {
-        if (ref_content_panel == null || prefab_content_entry == null)
+        if (_refContentPanel == null || _prefabContentEntry == null)
             return;
 
-        ui_comp_reward_entry entry;
+        UICompRewardEntry _entry;
 
-        if (result.is_new)
+        if (_result.is_new)
         {
-            entry = Instantiate(
-                prefab_content_entry,
-                ref_content_panel.transform
+            _entry = Instantiate(
+                _prefabContentEntry,
+                _refContentPanel.transform
             );
 
-            entry.Setup(
-                result.reward.item_data,
-                result.reward.amount
+            _entry.Setup(
+                _result.reward.item_data,
+                _result.reward.amount
             );
 
             LayoutRebuilder.ForceRebuildLayoutImmediate(
-                ref_content_panel.GetComponent<RectTransform>()
+                _refContentPanel.GetComponent<RectTransform>()
             );
         }
         else
         {
-            if (result.index < 0 ||
-                result.index >= ref_content_panel.transform.childCount)
+            if (_result.index < 0 ||
+                _result.index >= _refContentPanel.transform.childCount)
             {
                 return;
             }
 
-            entry = ref_content_panel.transform
-                .GetChild(result.index)
-                .GetComponent<ui_comp_reward_entry>();
+            _entry = _refContentPanel.transform
+                .GetChild(_result.index)
+                .GetComponent<UICompRewardEntry>();
 
-            if (entry == null)
+            if (_entry == null)
                 return;
 
-            entry.UpdateAmount(result.reward.amount);
+            _entry.UpdateAmount(_result.reward.amount);
         }
 
         SpinEvents.RaiseRewardEntryReady(
-            entry.GetComponent<RectTransform>()
+            _entry.GetComponent<RectTransform>()
         );
     }
 
@@ -117,18 +117,18 @@ public class SpinPresentationManager : MonoBehaviour
 
     private void HandleLoseViewRequested()
     {
-        ref_loseview_popup
-            .GetComponent<ui_spin_loseview_box>()
+        _refLoseviewPopup
+            .GetComponent<UISpinLoseviewBox>()
             .ShowLoseView();
     }
 
-    private void HandleRevivePurchaseCompleted(bool success)
+    private void HandleRevivePurchaseCompleted(bool _success)
     {
-        if (!success)
+        if (!_success)
             return;
 
-        ref_loseview_popup
-            .GetComponent<ui_spin_loseview_box>()
+        _refLoseviewPopup
+            .GetComponent<UISpinLoseviewBox>()
             .AnimateHide();
 
         PlaySound(SpinUiSound.Revive);
@@ -138,22 +138,22 @@ public class SpinPresentationManager : MonoBehaviour
 
     private void HandleGiveUpPopupRequested()
     {
-        ref_lastchance_popup.SetActive(true);
+        _refLastchancePopup.SetActive(true);
     }
 
     private void HandleLeavePopupRequested()
     {
-        ref_leave_popup.SetActive(true);
+        _refLeavePopup.SetActive(true);
     }
 
     private void HandleLeavePopupClosed()
     {
-        ref_leave_popup.SetActive(false);
+        _refLeavePopup.SetActive(false);
     }
 
     private void HandleLastChancePopupClosed()
     {
-        ref_lastchance_popup.SetActive(false);
+        _refLastchancePopup.SetActive(false);
     }
 
     // Minigame screen presentation
@@ -162,53 +162,53 @@ public class SpinPresentationManager : MonoBehaviour
     {
         ClearRewardEntries();
 
-        ref_ui_minigame.SetActive(true);
-        ref_ui_mainscreen_manager.HideMainScreen();
+        _refUiMinigame.SetActive(true);
+        _refUiMainscreenManager.HideMainScreen();
     }
 
     private void HandleMinigameExited()
     {
         ClearRewardEntries();
 
-        ref_ui_minigame.SetActive(false);
-        ref_loseview_popup.SetActive(false);
-        ref_lastchance_popup.SetActive(false);
-        ref_leave_popup.SetActive(false);
+        _refUiMinigame.SetActive(false);
+        _refLoseviewPopup.SetActive(false);
+        _refLastchancePopup.SetActive(false);
+        _refLeavePopup.SetActive(false);
 
-        ref_ui_mainscreen_manager.ShowMainScreen();
+        _refUiMainscreenManager.ShowMainScreen();
     }
 
     private void ClearRewardEntries()
     {
-        foreach (Transform child in ref_content_panel.transform)
+        foreach (Transform _child in _refContentPanel.transform)
         {
-            Destroy(child.gameObject);
+            Destroy(_child.gameObject);
         }
     }
 
     // Audio presentation
 
-    private void HandleUiSoundRequested(SpinUiSound sound)
+    private void HandleUiSoundRequested(SpinUiSound _sound)
     {
-        PlaySound(sound);
+        PlaySound(_sound);
     }
 
-    private void PlaySound(SpinUiSound sound)
+    private void PlaySound(SpinUiSound _sound)
     {
-        if (ref_audio_source == null)
+        if (_refAudioSource == null)
             return;
 
-        AudioClip clip = sound switch
+        AudioClip _clip = _sound switch
         {
-            SpinUiSound.Revive => sfx_revive,
-            SpinUiSound.GiveUp => sfx_giveup,
-            SpinUiSound.Leave => sfx_leave,
-            SpinUiSound.GoBack => sfx_goback,
-            SpinUiSound.LastChancePanel => sfx_lastchance_panel,
+            SpinUiSound.Revive => _sfxRevive,
+            SpinUiSound.GiveUp => _sfxGiveup,
+            SpinUiSound.Leave => _sfxLeave,
+            SpinUiSound.GoBack => _sfxGoback,
+            SpinUiSound.LastChancePanel => _sfxLastchancePanel,
             _ => null
         };
 
-        if (clip != null)
-            ref_audio_source.PlayOneShot(clip, 1f);
+        if (_clip != null)
+            _refAudioSource.PlayOneShot(_clip, 1f);
     }
 }

@@ -1,20 +1,21 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 
-public class ui_minigame_button_leave : MonoBehaviour
+public class UIMinigameButtonLeave : MonoBehaviour
 {
-    [SerializeField] private spin_minigame_manager ref_spin_minigame_manager;
+    [SerializeField, FormerlySerializedAs("ref_spin_minigame_manager")] private SpinMinigameManager _refSpinMinigameManager;
 
-    [SerializeField] private Button ref_leave_button;
+    [SerializeField, FormerlySerializedAs("ref_leave_button")] private Button _refLeaveButton;
 
     private void OnValidate()
     {
-        if (ref_leave_button == null)
-            ref_leave_button = GetComponent<Button>();
+        if (_refLeaveButton == null)
+            _refLeaveButton = GetComponent<Button>();
 
 
-        if (ref_spin_minigame_manager == null)
-            ref_spin_minigame_manager = GameObject.Find("spin_minigame_manager").GetComponent<spin_minigame_manager>();
+        if (_refSpinMinigameManager == null)
+            _refSpinMinigameManager = GameObject.Find("spin_minigame_manager").GetComponent<SpinMinigameManager>();
 
 
     }
@@ -23,17 +24,16 @@ public class ui_minigame_button_leave : MonoBehaviour
 
     private void OnEnable()
     {
-        ref_leave_button.onClick.AddListener(OnClickLeaveButton);
+        _refLeaveButton.onClick.AddListener(OnClickLeaveButton);
     }
 
     private void OnDisable()
     {
-        ref_leave_button.onClick.RemoveListener(OnClickLeaveButton);
+        _refLeaveButton.onClick.RemoveListener(OnClickLeaveButton);
     }
 
     private void OnClickLeaveButton()
     {
-        Debug.Log("Leave button clicked.");
-        ref_spin_minigame_manager.HandleLeaveButton();
+        _refSpinMinigameManager.HandleLeaveButton();
     }
 }

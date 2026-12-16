@@ -2,37 +2,38 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 
-public class spin_minigame_manager : MonoBehaviour
+public class SpinMinigameManager : MonoBehaviour
 {
 
     [Header("External Managers")]
-    [SerializeField] private spin_zone_manager ref_spin_zone_manager;
-    [SerializeField] private spin_counter_manager ref_spin_counter_manager;
+    [SerializeField, FormerlySerializedAs("ref_spin_zone_manager")] private SpinZoneManager _refSpinZoneManager;
+    [SerializeField, FormerlySerializedAs("ref_spin_counter_manager")] private SpinCounterManager _refSpinCounterManager;
 
     [Header("Reward Lists")]
-    [SerializeField] private spin_wheel_zone_reward_list bronze_wheel_rewards;
+    [SerializeField, FormerlySerializedAs("bronze_wheel_rewards")] private spin_wheel_zone_reward_list _bronzeWheelRewards;
 
-    [SerializeField] private spin_wheel_zone_reward_list silver_wheel_rewards;
+    [SerializeField, FormerlySerializedAs("silver_wheel_rewards")] private spin_wheel_zone_reward_list _silverWheelRewards;
 
-    [SerializeField] private spin_wheel_zone_reward_list gold_wheel_rewards;
+    [SerializeField, FormerlySerializedAs("gold_wheel_rewards")] private spin_wheel_zone_reward_list _goldWheelRewards;
 
 
 
     // Minigame variables
-    private SpinWheelZoneType current_zone_type = SpinWheelZoneType.RiskZone;
-    private int current_spin_round = 1;
-    private spin_wheel_zone_reward_list current_rewards;
+    private SpinWheelZoneType _currentZoneType = SpinWheelZoneType.RiskZone;
+    private int _currentSpinRound = 1;
+    private spin_wheel_zone_reward_list _currentRewards;
 
-    private int safe_per_rounds = 3; // Every 5 rounds, the player enters a safe zone
-    private int super_per_rounds = 9; // Every 30 rounds, the player enters a super zone
+    private int _safePerRounds = 3; // Every 5 rounds, the player enters a safe zone
+    private int _superPerRounds = 9; // Every 30 rounds, the player enters a super zone
 
-    private RewardEntry pendingPresentationReward;
+    private RewardEntry _pendingPresentationReward;
 
 
     private void OnValidate()
     {
-        if (ValidateRewardList(bronze_wheel_rewards) == false)
+        if (ValidateRewardList(_bronzeWheelRewards) == false)
         {
             // Risk Zone rewards must have exactly 8 items, with one bomb.
             // If this block runs, something is wrong with the bronze_wheel_rewards list. Please check the inspector.
@@ -58,89 +59,91 @@ public class spin_minigame_manager : MonoBehaviour
 
     private void Awake()
     {
-        current_rewards = bronze_wheel_rewards; // Default to bronze awards
+        _currentRewards = _bronzeWheelRewards; // Default to bronze awards
 
-        ref_spin_counter_manager.ResetSpinCounter(safe_per_rounds, super_per_rounds);
+        _refSpinCounterManager.ResetSpinCounter(_safePerRounds, _superPerRounds);
     }
 
 
-    private void HandleSpinLanded(int landedIndex)
+    private void HandleSpinLanded(int _landedIndex)
     {
-        if (current_rewards == null ||
-            landedIndex < 0 ||
-            landedIndex >= current_rewards.reward_list.Length)
+        if (_currentRewards == null ||
+            _landedIndex < 0 ||
+            _landedIndex >= _currentRewards.reward_list.Length)
         {
             return;
         }
 
-        RewardEntry landedReward = current_rewards.reward_list[landedIndex];
+        RewardEntry _landedReward = _currentRewards.reward_list[_landedIndex];
 
-        if (landedReward.item_data.reward_type == SpinRewardType.Bomb)
+        if (_landedReward.item_data.reward_type == SpinRewardType.Bomb)
         {
             SpinEvents.RaiseBombLanded();
             TriggerLose();
             return;
         }
 
-        pendingPresentationReward = ScaledReward(landedReward);
+        _pendingPresentationReward = ScaledReward(_landedReward);
 
         SpinEvents.RaiseRewardCollectionRequested(
-        ScaledReward(landedReward)
+        ScaledReward(_landedReward)
     );
     }
 
-    private void HandleRewardEntryReady(RectTransform target)
+    private void HandleRewardEntryReady(RectTransform _target)
     {
         SpinEvents.RaiseRewardPresentationRequested(
-            pendingPresentationReward,
-            target
+            _pendingPresentationReward,
+            _target
         );
     }
 
     private void HandleRewardPresentationCompleted()
     {
-        IncreaseSpinRound();
-
-        SpinEvents.RaiseSpinButtonAvailabilityChanged(true);
+        bool isZoneChanged = IncreaseSpinRound();
+        if (!isZoneChanged)
+        {
+            SpinEvents.RaiseSpinButtonAvailabilityChanged(true);
+        }
     }
 
 
 
 
 
-    public void IncreaseSpinRound() //This is always called after a spin is completed.
+    public bool IncreaseSpinRound() //This is always called after a spin is completed.
     {
-        current_spin_round++;
+        _currentSpinRound++;
 
-        SpinWheelZoneType next_zone_type;
+        SpinWheelZoneType _nextZoneType;
 
-        if (current_spin_round % super_per_rounds == 0)
+        if (_currentSpinRound % _superPerRounds == 0)
         {
             // Super Zone
-            next_zone_type = SpinWheelZoneType.SuperZone;
-            current_rewards = gold_wheel_rewards;
+            _nextZoneType = SpinWheelZoneType.SuperZone;
+            _currentRewards = _goldWheelRewards;
         }
-        else if (current_spin_round % safe_per_rounds == 0)
+        else if (_currentSpinRound % _safePerRounds == 0)
         {
             // Safe Zone
-            next_zone_type = SpinWheelZoneType.SafeZone;
-            current_rewards = silver_wheel_rewards;
+            _nextZoneType = SpinWheelZoneType.SafeZone;
+            _currentRewards = _silverWheelRewards;
         }
         else
         {
             // Risk Zone
-            next_zone_type = SpinWheelZoneType.RiskZone;
-            current_rewards = bronze_wheel_rewards;
+            _nextZoneType = SpinWheelZoneType.RiskZone;
+            _currentRewards = _bronzeWheelRewards;
         }
 
         // Safe Zone X | Super Zone X boxes. Top-Right
-        ref_spin_zone_manager.UpdateZoneBoxes(next_zone_type, current_spin_round, safe_per_rounds, super_per_rounds);
+        _refSpinZoneManager.UpdateZoneBoxes(_nextZoneType, _currentSpinRound, _safePerRounds, _superPerRounds);
 
         // Update The Zone counter bar on the Top of the screen.
-        ref_spin_counter_manager.Increment(current_spin_round, safe_per_rounds, super_per_rounds);
+        _refSpinCounterManager.Increment(_currentSpinRound, _safePerRounds, _superPerRounds);
 
 
-        SetZone(next_zone_type, true);
+        return SetZone(_nextZoneType);
     }
 
 
@@ -151,25 +154,26 @@ public class spin_minigame_manager : MonoBehaviour
     /// </summary>
     /// <param name="safeRounds">Safe round period.</param>
     /// <param name="superRounds">Super round period.</param>
-    public void SetPeriod(int safeRounds, int superRounds)
+    public void SetPeriod(int _safeRounds, int _superRounds)
     {
-        safe_per_rounds = safeRounds;
-        super_per_rounds = superRounds;
+        _safePerRounds = _safeRounds;
+        _superPerRounds = _superRounds;
     }
 
 
 
-    private void SetZone(SpinWheelZoneType zone_type, bool forceSet = false)
+    private bool SetZone(SpinWheelZoneType _zoneType, bool _forceSet = false)
     {
-        if (current_zone_type == zone_type && !forceSet) return;
+        if (_currentZoneType == _zoneType && !_forceSet) return false;
 
-        current_zone_type = zone_type;
+        _currentZoneType = _zoneType;
 
         SpinEvents.RaiseZoneChanged(
-        zone_type,
-        ScaledRewardList(current_rewards),
-        forceSet
+        _zoneType,
+        ScaledRewardList(_currentRewards),
+        _forceSet
     );
+        return true;
 
     }
 
@@ -185,25 +189,25 @@ public class spin_minigame_manager : MonoBehaviour
         return SpinEvents.RequestReviveCost();
     }
 
-    private RewardEntry ScaledReward(RewardEntry reward)
+    private RewardEntry ScaledReward(RewardEntry _reward)
     {
         return new RewardEntry
         {
-            item_data = reward.item_data,
-            amount = Mathf.Max(1, Mathf.FloorToInt(reward.amount * current_spin_round / 2.2f)) // Scale the reward based on the current spin round.
+            item_data = _reward.item_data,
+            amount = Mathf.Max(1, Mathf.FloorToInt(_reward.amount * _currentSpinRound / 2.2f)) // Scale the reward based on the current spin round.
         };
     }
 
-    private spin_wheel_zone_reward_list ScaledRewardList(spin_wheel_zone_reward_list reward_list)
+    private spin_wheel_zone_reward_list ScaledRewardList(spin_wheel_zone_reward_list _rewardList)
     {
-        spin_wheel_zone_reward_list scaled_list = ScriptableObject.CreateInstance<spin_wheel_zone_reward_list>();
+        spin_wheel_zone_reward_list _scaledList = ScriptableObject.CreateInstance<spin_wheel_zone_reward_list>();
 
-        for (int i = 0; i < reward_list.reward_list.Length; i++)
+        for (int _i = 0; _i < _rewardList.reward_list.Length; _i++)
         {
-            scaled_list.reward_list[i] = ScaledReward(reward_list.reward_list[i]);
+            _scaledList.reward_list[_i] = ScaledReward(_rewardList.reward_list[_i]);
         }
 
-        return scaled_list;
+        return _scaledList;
     }
 
 
@@ -265,7 +269,7 @@ public class spin_minigame_manager : MonoBehaviour
         SpinEvents.RaiseEconomyResetRequested();
         SpinEvents.RaiseMinigameExited();
 
-        ref_spin_counter_manager.ResetSpinCounter(safe_per_rounds, super_per_rounds);
+        _refSpinCounterManager.ResetSpinCounter(_safePerRounds, _superPerRounds);
 
 
         // If the last played round is silver or gold, when the player 
@@ -279,47 +283,47 @@ public class spin_minigame_manager : MonoBehaviour
     public void HandleStartMinigame()
     {
         // Reset the minigame state
-        current_spin_round = 1;
-        current_zone_type = SpinWheelZoneType.RiskZone;
-        current_rewards = bronze_wheel_rewards;
+        _currentSpinRound = 1;
+        _currentZoneType = SpinWheelZoneType.RiskZone;
+        _currentRewards = _bronzeWheelRewards;
 
         // Clear any previous collected items and UI entries. NOT ACTUALLY NECESSARY
         SpinEvents.RaiseEconomyResetRequested();
         SpinEvents.RaiseMinigameStarted();
 
-        ref_spin_zone_manager.UpdateZoneBoxes(SpinWheelZoneType.RiskZone, 0, safe_per_rounds, super_per_rounds);
+        _refSpinZoneManager.UpdateZoneBoxes(SpinWheelZoneType.RiskZone, 0, _safePerRounds, _superPerRounds);
         SetZone(SpinWheelZoneType.RiskZone, true);
         SpinEvents.RaiseSpinButtonAvailabilityChanged(true);
-        ref_spin_counter_manager.ResetSpinCounter(safe_per_rounds, super_per_rounds);
+        _refSpinCounterManager.ResetSpinCounter(_safePerRounds, _superPerRounds);
 
     }
 
 
     // Validation
 
-    bool ValidateRewardList(spin_wheel_zone_reward_list reward_list)
+    bool ValidateRewardList(spin_wheel_zone_reward_list _rewardList)
     {
-        if (reward_list.reward_list.Length != 8)
+        if (_rewardList.reward_list.Length != 8)
         {
             return false;
         }
 
-        int bomb_count = 0;
-        foreach (var reward in reward_list.reward_list)
+        int _bombCount = 0;
+        foreach (var _reward in _rewardList.reward_list)
         {
-            if (reward.item_data == null)
+            if (_reward.item_data == null)
             {
                 return false;
             }
 
-            if (reward.item_data.reward_type == SpinRewardType.Bomb)
+            if (_reward.item_data.reward_type == SpinRewardType.Bomb)
             {
-                bomb_count++;
+                _bombCount++;
             }
 
         }
 
-        if (bomb_count != 1)
+        if (_bombCount != 1)
         {
             return false;
         }

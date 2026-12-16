@@ -2,117 +2,116 @@ using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-
-public class player_currency_manager : MonoBehaviour
+public class PlayerCurrenyManager : MonoBehaviour
 {
-
     [Header("Player Currency")]
-    [SerializeField] private int player_currency_cash = 8000;
-    [SerializeField] private int player_currency_gold = 500;
+    [SerializeField] private int _playerCurrencyCash = 8000;
+    [SerializeField] private int _playerCurrencyGold = 500;
 
     [Header("UI References")]
-    [SerializeField] private TMP_Text ref_player_cash_text;
-    [SerializeField] private TMP_Text ref_player_golds_text;
+    [FormerlySerializedAs("ref_player_cash_text")]
+    [SerializeField] private TMP_Text _refPlayerCashText;
+
+    [FormerlySerializedAs("ref_player_golds_text")]
+    [SerializeField] private TMP_Text _refPlayerGoldsText;
 
     [Header("Audio")]
-    [SerializeField] private AudioSource ref_audio_source;
-    [SerializeField] private AudioClip sfx_update_cash;
-    [SerializeField] private AudioClip sfx_update_gold;
+    [FormerlySerializedAs("ref_audio_source")]
+    [SerializeField] private AudioSource _refAudioSource;
+
+    [FormerlySerializedAs("sfx_update_cash")]
+    [SerializeField] private AudioClip _sfxUpdateCash;
+
+    [FormerlySerializedAs("sfx_update_gold")]
+    [SerializeField] private AudioClip _sfxUpdateGold;
 
     [Header("Player Inventory")]
-    public Dictionary<SpinRewardType, int> player_inventory = new();
-
-
+    public Dictionary<SpinRewardType, int> _playerInventory = new();
 
     private void OnValidate()
     {
-        if (ref_player_cash_text == null)
-            ref_player_cash_text = transform.Find("UI_player_currency_cash_value").GetComponent<TMP_Text>();
+        if (_refPlayerCashText == null)
+            _refPlayerCashText = transform.Find("UI_player_currency_cash_value").GetComponent<TMP_Text>();
 
-        if (ref_player_golds_text == null)
-            ref_player_golds_text = transform.Find("UI_player_currency_gold_value").GetComponent<TMP_Text>();
+        if (_refPlayerGoldsText == null)
+            _refPlayerGoldsText = transform.Find("UI_player_currency_gold_value").GetComponent<TMP_Text>();
 
-        if (ref_audio_source == null)
-            ref_audio_source = GameObject.Find("audiosource_sfx").GetComponent<AudioSource>();
+        if (_refAudioSource == null)
+            _refAudioSource = GameObject.Find("audiosource_sfx").GetComponent<AudioSource>();
     }
 
-
-
-    public void UpdatePlayerCash(int new_cash_amount)
+    public void UpdatePlayerCash(int _newCashAmount)
     {
-        ref_audio_source.PlayOneShot(sfx_update_cash, 1f);
+        _refAudioSource.PlayOneShot(_sfxUpdateCash, 1f);
 
-        DOVirtual.Int(player_currency_cash, new_cash_amount, 1f,
-        value => ref_player_cash_text.text = value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))
+        DOVirtual.Int(_playerCurrencyCash, _newCashAmount, 1f,
+        _value => _refPlayerCashText.text = _value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))
         .SetEase(Ease.InOutSine)
         .SetLink(gameObject);
 
-        player_currency_cash = new_cash_amount;
-
-
+        _playerCurrencyCash = _newCashAmount;
     }
-    public void UpdatePlayerGold(int new_gold_amount)
-    {
-        ref_audio_source.PlayOneShot(sfx_update_gold, 1f);
 
-        DOVirtual.Int(player_currency_gold, new_gold_amount, 1f,
-        value => ref_player_golds_text.text = value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))
+    public void UpdatePlayerGold(int _newGoldAmount)
+    {
+        _refAudioSource.PlayOneShot(_sfxUpdateGold, 1f);
+
+        DOVirtual.Int(_playerCurrencyGold, _newGoldAmount, 1f,
+        _value => _refPlayerGoldsText.text = _value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture))
         .SetEase(Ease.InOutSine)
         .SetLink(gameObject);
 
-        player_currency_gold = new_gold_amount;
+        _playerCurrencyGold = _newGoldAmount;
     }
 
-    public bool CheckPlayerCash(int amount)
+    public bool CheckPlayerCash(int _amount)
     {
-        return player_currency_cash >= amount;
+        return _playerCurrencyCash >= _amount;
     }
 
-    public bool CheckPlayerGold(int amount)
+    public bool CheckPlayerGold(int _amount)
     {
-        return player_currency_gold >= amount;
+        return _playerCurrencyGold >= _amount;
     }
 
     public int GetPlayerCash()
     {
-        return player_currency_cash;
+        return _playerCurrencyCash;
     }
 
     public int GetPlayerGold()
     {
-        return player_currency_gold;
+        return _playerCurrencyGold;
     }
 
-
-    public void AddToPlayerInventory(SpinRewardType item_type, int amount)
+    public void AddToPlayerInventory(SpinRewardType _itemType, int _amount)
     {
+        if (_amount <= 0) return;
 
-        if (amount <= 0) return;
-
-        else if (item_type == SpinRewardType.Cash)
+        else if (_itemType == SpinRewardType.Cash)
         {
-            UpdatePlayerCash(player_currency_cash + amount);
+            UpdatePlayerCash(_playerCurrencyCash + _amount);
             return;
         }
 
-        else if (item_type == SpinRewardType.Gold)
+        else if (_itemType == SpinRewardType.Gold)
         {
-            UpdatePlayerGold(player_currency_gold + amount);
+            UpdatePlayerGold(_playerCurrencyGold + _amount);
             return;
         }
 
-        else if (player_inventory.ContainsKey(item_type))
+        else if (_playerInventory.ContainsKey(_itemType))
         {
-            player_inventory[item_type] += amount;
+            _playerInventory[_itemType] += _amount;
         }
 
         else
         {
-            player_inventory[item_type] = amount;
+            _playerInventory[_itemType] = _amount;
         }
     }
 
     // Check and Remove methods can be added here for inventory management if needed in the future.
-
 }

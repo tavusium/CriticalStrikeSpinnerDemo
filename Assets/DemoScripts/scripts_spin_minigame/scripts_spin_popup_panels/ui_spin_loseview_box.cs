@@ -2,57 +2,60 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 
-public class ui_spin_loseview_box : MonoBehaviour
+public class UISpinLoseviewBox : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    [SerializeField] private spin_minigame_manager ref_spin_minigame_manager;
+    [FormerlySerializedAs("ref_spin_minigame_manager")]
+    [SerializeField] private SpinMinigameManager _refSpinMinigameManager;
 
-    [SerializeField] private Button ref_button_loseview_giveup;
-    [SerializeField] private Button ref_button_loseview_revive_gold;
+    [FormerlySerializedAs("ref_button_loseview_giveup")]
+    [SerializeField] private Button _refButtonLoseviewGiveup;
 
-    [SerializeField] private TMP_Text ref_text_loseview_revive_cost_text;
+    [FormerlySerializedAs("ref_button_loseview_revive_gold")]
+    [SerializeField] private Button _refButtonLoseviewReviveGold;
 
-    [SerializeField] private GameObject ref_loseview_text_box;
-    [SerializeField] private GameObject ref_loseview_card;
+    [FormerlySerializedAs("ref_text_loseview_revive_cost_text")]
+    [SerializeField] private TMP_Text _refTextLoseviewReviveCostText;
 
+    [FormerlySerializedAs("ref_loseview_text_box")]
+    [SerializeField] private GameObject _refLoseviewTextBox;
 
+    [FormerlySerializedAs("ref_loseview_card")]
+    [SerializeField] private GameObject _refLoseviewCard;
 
     private void OnValidate()
     {
-        if (ref_button_loseview_giveup == null)
-            ref_button_loseview_giveup = GameObject.Find("UI_loseview_button_giveup").GetComponent<Button>();
+        if (_refButtonLoseviewGiveup == null)
+            _refButtonLoseviewGiveup = GameObject.Find("UI_loseview_button_giveup").GetComponent<Button>();
 
-        if (ref_button_loseview_revive_gold == null)
-            ref_button_loseview_revive_gold = GameObject.Find("UI_loseview_button_revive_gold").GetComponent<Button>();
+        if (_refButtonLoseviewReviveGold == null)
+            _refButtonLoseviewReviveGold = GameObject.Find("UI_loseview_button_revive_gold").GetComponent<Button>();
 
-        if (ref_text_loseview_revive_cost_text == null)
-            ref_text_loseview_revive_cost_text = GameObject.Find("UI_loseview_button_revive_gold_value").GetComponent<TMP_Text>();
+        if (_refTextLoseviewReviveCostText == null)
+            _refTextLoseviewReviveCostText = GameObject.Find("UI_loseview_button_revive_gold_value").GetComponent<TMP_Text>();
 
-        if (ref_loseview_text_box == null)
-            ref_loseview_text_box = GameObject.Find("UI_loseview_text_box");
+        if (_refLoseviewTextBox == null)
+            _refLoseviewTextBox = GameObject.Find("UI_loseview_text_box");
 
-        if (ref_loseview_card == null)
-            ref_loseview_card = GameObject.Find("UI_loseview_center_image_box");
+        if (_refLoseviewCard == null)
+            _refLoseviewCard = GameObject.Find("UI_loseview_center_image_box");
     }
-
-
-
 
     private void OnEnable()
     {
-        ref_button_loseview_giveup.onClick.AddListener(OnGiveUpClicked);
-        ref_button_loseview_revive_gold.onClick.AddListener(OnReviveGoldClicked);
-        ref_text_loseview_revive_cost_text.text = ref_spin_minigame_manager
+        _refButtonLoseviewGiveup.onClick.AddListener(OnGiveUpClicked);
+        _refButtonLoseviewReviveGold.onClick.AddListener(OnReviveGoldClicked);
+        _refTextLoseviewReviveCostText.text = _refSpinMinigameManager
                                                     .CalculateReviveCost().ToString();
-
     }
 
     private void OnDisable()
     {
-        ref_button_loseview_giveup.onClick.RemoveListener(OnGiveUpClicked);
-        ref_button_loseview_revive_gold.onClick.RemoveListener(OnReviveGoldClicked);
+        _refButtonLoseviewGiveup.onClick.RemoveListener(OnGiveUpClicked);
+        _refButtonLoseviewReviveGold.onClick.RemoveListener(OnReviveGoldClicked);
     }
 
     private void AnimateShow()
@@ -60,15 +63,15 @@ public class ui_spin_loseview_box : MonoBehaviour
         GetComponent<Image>().DOFade(1f, 0.25f).SetLink(gameObject)
             .SetEase(Ease.Linear);
 
-        ref_loseview_card.GetComponent<Image>().DOFade(1f, 0.10f).SetLink(gameObject)
+        _refLoseviewCard.GetComponent<Image>().DOFade(1f, 0.10f).SetLink(gameObject)
             .SetEase(Ease.Linear);
 
-        ref_loseview_text_box.transform.SetLocalPositionAndRotation(new Vector3(0, 1600, 0), Quaternion.identity);
-        ref_loseview_text_box.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, -120f, 0), 0.75f).SetLink(gameObject)
+        _refLoseviewTextBox.transform.SetLocalPositionAndRotation(new Vector3(0, 1600, 0), Quaternion.identity);
+        _refLoseviewTextBox.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, -120f, 0), 0.75f).SetLink(gameObject)
             .SetEase(Ease.OutSine);
 
-        ref_loseview_card.transform.SetLocalPositionAndRotation(new Vector3(0, -1600f, 0), Quaternion.identity);
-        ref_loseview_card.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, -30f, 0), 0.15f).SetLink(gameObject)
+        _refLoseviewCard.transform.SetLocalPositionAndRotation(new Vector3(0, -1600f, 0), Quaternion.identity);
+        _refLoseviewCard.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, -30f, 0), 0.15f).SetLink(gameObject)
             .SetEase(Ease.Linear);
     }
 
@@ -77,12 +80,13 @@ public class ui_spin_loseview_box : MonoBehaviour
         GetComponent<Image>().DOFade(0f, 0.35f)
             .SetEase(Ease.Linear);
 
-        ref_loseview_text_box.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, 1600, 0), 0.75f).SetLink(gameObject)
+        _refLoseviewTextBox.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, 1600, 0), 0.75f).SetLink(gameObject)
             .SetEase(Ease.InSine);
 
-        ref_loseview_card.GetComponent<Image>().DOFade(0f, 0.10f).SetLink(gameObject)
+        _refLoseviewCard.GetComponent<Image>().DOFade(0f, 0.10f).SetLink(gameObject)
             .SetEase(Ease.Linear);
-        ref_loseview_card.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, -1600f, 0), 0.15f).SetLink(gameObject)
+
+        _refLoseviewCard.GetComponent<RectTransform>().DOAnchorPos(new Vector3(0, -1600f, 0), 0.15f).SetLink(gameObject)
             .SetEase(Ease.Linear)
             .OnComplete(() =>
             {
@@ -91,8 +95,6 @@ public class ui_spin_loseview_box : MonoBehaviour
             });
     }
 
-
-
     public void ShowLoseView()
     {
         gameObject.SetActive(true);
@@ -100,22 +102,19 @@ public class ui_spin_loseview_box : MonoBehaviour
         UpdateReviveCostText();
     }
 
-
     public void UpdateReviveCostText()
     {
-        ref_text_loseview_revive_cost_text.text = ref_spin_minigame_manager
+        _refTextLoseviewReviveCostText.text = _refSpinMinigameManager
                                                     .CalculateReviveCost().ToString();
     }
 
     private void OnGiveUpClicked()
     {
-        ref_spin_minigame_manager.HandleGiveUp();
+        _refSpinMinigameManager.HandleGiveUp();
     }
 
     private void OnReviveGoldClicked()
     {
-        ref_spin_minigame_manager.HandleReviveWithGold();
+        _refSpinMinigameManager.HandleReviveWithGold();
     }
-
-
 }
