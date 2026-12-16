@@ -427,26 +427,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 201fa8cafeb253f448a7e13a76fe56bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spin_Manager
-  spin_duration: 2.3
-  wheel_sprites: {fileID: 0}
-  ref_audio_source: {fileID: 962482127}
-  sfx_barrel_spin: {fileID: 0}
-  sfx_revolver_clicks: {fileID: 0}
-  sfx_gunshot: {fileID: 0}
-  sfx_collect_cash: {fileID: 0}
-  sfx_collect_gold: {fileID: 0}
-  sfx_collect_item: {fileID: 0}
-  sfx_outcome_item: {fileID: 0}
-  sfx_outcome_item_valuable: {fileID: 0}
-  sfx_zone_safe_super: {fileID: 0}
-  ref_wheel_collection: {fileID: 329153058}
-  ref_wheel_barrel: {fileID: 7637043693269210810}
-  ref_wheel_barrel_component: {fileID: 7637043693269210811}
-  ref_wheel_title_tmp: {fileID: 276487320}
-  ref_wheel_description_tmp: {fileID: 556826087}
-  ref_wheel_indicator_image: {fileID: 1740235438}
-  ref_spin_button: {fileID: 1047161544}
-  ref_ui_rewards_leave_button: {fileID: 1132237024}
+  _wheelSprites: {fileID: 11400000, guid: 229130fe4051bdc4fbb47dcb03e40add, type: 2}
+  _refAudioSource: {fileID: 962482127}
+  _sfxBarrelSpin: {fileID: 8300000, guid: e201e08026701354cb4dfb132f7b8d97, type: 3}
+  _sfxRevolverClicks: {fileID: 8300000, guid: 3eb2b7a00c93c104ea4484884d6c6fb1, type: 3}
+  _sfxGunshot: {fileID: 8300000, guid: d8f81587ddba8d44db672ba1a16a3860, type: 3}
+  _sfxCollectCash: {fileID: 8300000, guid: d278c956bfc18844aa2f1dda52076d87, type: 3}
+  _sfxCollectGold: {fileID: 8300000, guid: 2563e812ee76d7649963927c9cfa87db, type: 3}
+  _sfxCollectItem: {fileID: 8300000, guid: 01bb47ff8df56694b9d4cf51adda7d9c, type: 3}
+  _sfxOutcomeItem: {fileID: 8300000, guid: 7e577523580aa4d44829e0a67a01a264, type: 3}
+  _sfxOutcomeItemValuable: {fileID: 8300000, guid: c0f268f304ad515478fc1535a11cd17b, type: 3}
+  _sfxZoneSafeSuper: {fileID: 8300000, guid: 5bf03e36229269947827eed73fa7d410, type: 3}
+  _refWheelCollection: {fileID: 329153058}
+  _refWheelBarrel: {fileID: 7637043693269210810}
+  _refWheelBarrelComponent: {fileID: 7637043693269210811}
+  _refWheelTitleTmp: {fileID: 276487320}
+  _refWheelDescriptionTmp: {fileID: 556826087}
+  _refWheelIndicatorImage: {fileID: 1740235438}
+  _refSpinButton: {fileID: 1047161544}
+  _refUiRewardsLeaveButton: {fileID: 1132237024}
 --- !u!114 &189307397
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -459,8 +458,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17f70c173ab2df741b791dedfcaaa8c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ui_reward_fly_effect
-  _iconPrefab: {fileID: 0}
-  _effectLayer: {fileID: 0}
+  _iconPrefab: {fileID: 4995474873535477074, guid: c632620068f75514a94574f0b4527c62, type: 3}
+  _effectLayer: {fileID: 678290571}
 --- !u!1 &236434675
 GameObject:
   m_ObjectHideFlags: 0
@@ -2596,11 +2595,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2b3d61cd74aacd46954587b7556b5f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ui_menu_spinner_button
-  ref_spin_minigame_manager: {fileID: 607264644}
-  ref_audio_source: {fileID: 962482127}
-  sfx_button_click: {fileID: 0}
-  safe_per_rounds: 3
-  super_per_rounds: 9
+  _refSpinMinigameManager: {fileID: 607264644}
+  _refAudioSource: {fileID: 962482127}
+  _sfxButtonClick: {fileID: 8300000, guid: 3eb2b7a00c93c104ea4484884d6c6fb1, type: 3}
+  _safePerRounds: 3
+  _superPerRounds: 9
 --- !u!114 &536019884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2928,11 +2927,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c43889c23308358458e6a3b87f51558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::spin_minigame_manager
-  ref_spin_zone_manager: {fileID: 707461029}
-  ref_spin_counter_manager: {fileID: 2033879065}
-  bronze_wheel_rewards: {fileID: 11400000, guid: c0612ddf168b9da4696ee29bb54dc6ce, type: 2}
-  silver_wheel_rewards: {fileID: 11400000, guid: c3ac67dccafbdfe4090e7da9b1b11f4c, type: 2}
-  gold_wheel_rewards: {fileID: 11400000, guid: 226ae57c197d9a749b2a6392d830ba43, type: 2}
+  _refSpinZoneManager: {fileID: 707461029}
+  _refSpinCounterManager: {fileID: 2033879065}
+  _bronzeWheelRewards: {fileID: 11400000, guid: c0612ddf168b9da4696ee29bb54dc6ce, type: 2}
+  _silverWheelRewards: {fileID: 11400000, guid: c3ac67dccafbdfe4090e7da9b1b11f4c, type: 2}
+  _goldWheelRewards: {fileID: 11400000, guid: 226ae57c197d9a749b2a6392d830ba43, type: 2}
 --- !u!4 &607264645
 Transform:
   m_ObjectHideFlags: 0
@@ -2960,9 +2959,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f952b207212974b4db3f669c0fb1867b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::spin_economy_manager
-  ref_player_currency_manager: {fileID: 0}
-  base_revive_cost: 25
-  revive_cost_multiplier: 2
+  _refPlayerCurrencyManager: {fileID: 411604274}
+  _baseReviveCost: 25
+  _reviveCostMultiplier: 2
 --- !u!114 &607264647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2975,19 +2974,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1d0462e90bb56d4e8993dda72d30ad5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::spin_reward_presentation_manager
-  ref_content_panel: {fileID: 1758484061}
-  ref_loseview_popup: {fileID: 1214425844}
-  ref_lastchance_popup: {fileID: 1763877964}
-  ref_leave_popup: {fileID: 1726364755}
-  ref_ui_minigame: {fileID: 1340194603}
-  ref_ui_mainscreen_manager: {fileID: 2016827774}
-  prefab_content_entry: {fileID: 6919841950693711066, guid: bedc48d2252318b43b5a496c88463aa0, type: 3}
-  ref_audio_source: {fileID: 962482127}
-  sfx_revive: {fileID: 8300000, guid: 0989c95653115c942a1b2223b91e120c, type: 3}
-  sfx_giveup: {fileID: 8300000, guid: d8f81587ddba8d44db672ba1a16a3860, type: 3}
-  sfx_leave: {fileID: 8300000, guid: 62773b0444e0efa4c82cca84c05c4315, type: 3}
-  sfx_goback: {fileID: 8300000, guid: 62773b0444e0efa4c82cca84c05c4315, type: 3}
-  sfx_lastchance_panel: {fileID: 8300000, guid: e43e39b15dbfb8449ab0df9321362ccc, type: 3}
+  _refContentPanel: {fileID: 1758484061}
+  _refLoseviewPopup: {fileID: 1214425844}
+  _refLastchancePopup: {fileID: 1763877964}
+  _refLeavePopup: {fileID: 1726364755}
+  _refUiMinigame: {fileID: 1340194603}
+  _refUiMainscreenManager: {fileID: 2016827774}
+  _prefabContentEntry: {fileID: 6919841950693711066, guid: bedc48d2252318b43b5a496c88463aa0, type: 3}
+  _refAudioSource: {fileID: 962482127}
+  _sfxRevive: {fileID: 8300000, guid: 0989c95653115c942a1b2223b91e120c, type: 3}
+  _sfxGiveup: {fileID: 8300000, guid: d8f81587ddba8d44db672ba1a16a3860, type: 3}
+  _sfxLeave: {fileID: 8300000, guid: 62773b0444e0efa4c82cca84c05c4315, type: 3}
+  _sfxGoback: {fileID: 8300000, guid: 62773b0444e0efa4c82cca84c05c4315, type: 3}
+  _sfxLastchancePanel: {fileID: 8300000, guid: e43e39b15dbfb8449ab0df9321362ccc, type: 3}
 --- !u!1 &624764292
 GameObject:
   m_ObjectHideFlags: 0
@@ -3177,7 +3176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2498098997e82d04dacf295b4ecfa7ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ui_anim_rotate
-  rotationSpeed: 20
+  _rotationSpeed: 20
 --- !u!114 &633120137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3624,11 +3623,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc176f34a2fe6764ab2c16aa79eaab9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  ref_spin_minigame_manager: {fileID: 607264644}
-  ref_safe_zone_box: {fileID: 906923250}
-  ref_super_zone_box: {fileID: 2109165168}
-  ref_safe_zone_value: {fileID: 801788951}
-  ref_super_zone_value: {fileID: 728969961}
+  _refSpinMinigameManager: {fileID: 607264644}
+  _refSafeZoneBox: {fileID: 906923250}
+  _refSuperZoneBox: {fileID: 2109165168}
+  _refSafeZoneValue: {fileID: 801788951}
+  _refSuperZoneValue: {fileID: 728969961}
 --- !u!1 &728969959
 GameObject:
   m_ObjectHideFlags: 0
@@ -4214,9 +4213,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0529088d7886167439229bc045ba2f29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ui_spin_lastchance_box
-  ref_spin_minigame_manager: {fileID: 0}
-  ref_button_lastchance_lose: {fileID: 1783250900}
-  ref_button_lastchance_goback: {fileID: 791891015}
+  _refSpinMinigameManager: {fileID: 607264644}
+  _refButtonLastchanceLose: {fileID: 1783250900}
+  _refButtonLastchanceGoback: {fileID: 791891015}
 --- !u!114 &788777971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5913,11 +5912,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2b3d61cd74aacd46954587b7556b5f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ui_menu_spinner_button
-  ref_spin_minigame_manager: {fileID: 607264644}
-  ref_audio_source: {fileID: 962482127}
-  sfx_button_click: {fileID: 0}
-  safe_per_rounds: 3
-  super_per_rounds: 9
+  _refSpinMinigameManager: {fileID: 607264644}
+  _refAudioSource: {fileID: 962482127}
+  _sfxButtonClick: {fileID: 8300000, guid: 3eb2b7a00c93c104ea4484884d6c6fb1, type: 3}
+  _safePerRounds: 3
+  _superPerRounds: 9
 --- !u!114 &1028811558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6681,8 +6680,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 095683f745af5ec498b78dcbf9177095, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ui_minigame_button_leave
-  ref_spin_minigame_manager: {fileID: 607264644}
-  ref_leave_button: {fileID: 1132237024}
+  _refSpinMinigameManager: {fileID: 607264644}
+  _refLeaveButton: {fileID: 1132237024}
 --- !u!1 &1135200090
 GameObject:
   m_ObjectHideFlags: 0
@@ -7257,12 +7256,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c56db814b48c6294d9d6677d4cfb5c45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ui_spin_loseview_box
-  ref_spin_minigame_manager: {fileID: 0}
-  ref_button_loseview_giveup: {fileID: 1003168144}
-  ref_button_loseview_revive_gold: {fileID: 1371214534}
-  ref_text_loseview_revive_cost_text: {fileID: 1324039245}
-  ref_loseview_text_box: {fileID: 2115179067}
-  ref_loseview_card: {fileID: 1202078589}
+  _refSpinMinigameManager: {fileID: 607264644}
+  _refButtonLoseviewGiveup: {fileID: 1003168144}
+  _refButtonLoseviewReviveGold: {fileID: 1371214534}
+  _refTextLoseviewReviveCostText: {fileID: 1324039245}
+  _refLoseviewTextBox: {fileID: 2115179067}
+  _refLoseviewCard: {fileID: 1202078589}
 --- !u!1 &1249101701
 GameObject:
   m_ObjectHideFlags: 0
@@ -7597,7 +7596,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2498098997e82d04dacf295b4ecfa7ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ui_anim_jelly
-  rotationSpeed: 20
+  _rotationSpeed: 20
 --- !u!1 &1309351913
 GameObject:
   m_ObjectHideFlags: 0
@@ -9409,7 +9408,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2498098997e82d04dacf295b4ecfa7ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ui_anim_rotate
-  rotationSpeed: 20
+  _rotationSpeed: 20
 --- !u!1 &1605244858
 GameObject:
   m_ObjectHideFlags: 0
@@ -10259,9 +10258,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ae2da1cf990bd34b8b2619fb3fcdbad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ui_spin_leave_prompt
-  ref_spin_minigame_manager: {fileID: 0}
-  ref_button_leave_claim: {fileID: 429214505}
-  ref_button_leave_goback: {fileID: 1400801352}
+  _refSpinMinigameManager: {fileID: 607264644}
+  _refButtonLeaveClaim: {fileID: 429214505}
+  _refButtonLeaveGoback: {fileID: 1400801352}
 --- !u!114 &1726364758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11901,19 +11900,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6ba8129b1b25e542a1611967fc98d85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::spin_counter_manager
-  ingoing_duration: 0.8
-  ingoing_delay: 0.3
-  outgoing_duration: 0.5
-  outgoing_delay: 0
-  ingoing_text_unfade_delay: 0.6
-  outgoing_text_unfade_delay: 0.4
-  spin_counter_item_prefab: {fileID: 0}
-  prefab_counter_image: {fileID: 0}
-  prefab_counter_text: {fileID: 0}
-  ref_spin_counter_masked_container_images: {fileID: 0}
-  ref_spin_counter_masked_container_texts: {fileID: 0}
-  ref_audio_source: {fileID: 0}
-  ref_audio_clip_spin_counter_increment: {fileID: 0}
+  _ingoingDuration: 0.8
+  _ingoingDelay: 0.3
+  _outgoingDuration: 0.5
+  _outgoingDelay: 0
+  _ingoingTextUnfadeDelay: 0.6
+  _outgoingTextUnfadeDelay: 0.4
+  _spinCounterItemPrefab: {fileID: 6387362203990398070, guid: 15c363bb80d707444ad2f46f56108cb3, type: 3}
+  _prefabCounterImage: {fileID: 2569262998010030635, guid: 46261b0a72c0a8f43b4235ce93b27788, type: 3}
+  _prefabCounterText: {fileID: 2777028672704379871, guid: 28b0a7bcf0ae6be41b6f55c553fe859d, type: 3}
+  _refSpinCounterMaskedContainerImages: {fileID: 1910701947}
+  _refSpinCounterMaskedContainerTexts: {fileID: 1444292680}
+  _refAudioSource: {fileID: 962482127}
+  _refAudioClipSpinCounterIncrement: {fileID: 8300000, guid: 62773b0444e0efa4c82cca84c05c4315, type: 3}
 --- !u!1 &2050335882
 GameObject:
   m_ObjectHideFlags: 0
